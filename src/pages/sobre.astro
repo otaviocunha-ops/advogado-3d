@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Sobre o escritório | Vértice Advocacia';
+const description = 'Conheça a Vértice Advocacia, uma proposta de atuação jurídica baseada em escuta, clareza e estratégia responsável.';
+---
+
+<Layout title={title} description={description}>
+	<link rel="stylesheet" href="/institucional.css" />
+	<div class="institutional-shell">
+		<header class="institutional-header">
+			<div class="header-inner">
+				<a class="brand-lockup" href="/" aria-label="Vértice Advocacia — início"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vértice</span></a>
+				<nav class="site-nav" aria-label="Navegação principal">
+					<a href="/sobre" aria-current="page">Sobre</a><a href="/equipe">Equipe</a><a href="/areas-de-atuacao">Atuação</a><a href="/contato">Contato</a>
+				</nav>
+				<a class="header-cta" href="/contato">Fale conosco</a>
+			</div>
+		</header>
+
+		<main class="page-container">
+			<section class="page-hero">
+				<p class="eyebrow">Sobre o escritório</p>
+				<h1>Direito com presença, precisão e propósito.</h1>
+				<p class="hero-lede">A Vértice Advocacia é uma proposta institucional demonstrativa para um escritório que transforma questões complexas em decisões mais conscientes.</p>
+			</section>
+
+			<section class="content-section two-column" aria-labelledby="essencia">
+				<div class="reading-copy">
+					<div class="section-heading"><p class="section-kicker">Nossa essência</p><h2 id="essencia">Antes da resposta, vem a escuta.</h2></div>
+					<p>Uma atuação jurídica responsável começa pela compreensão cuidadosa dos fatos, das pessoas envolvidas e do contexto em que cada decisão precisa ser tomada.</p>
+					<p>Trabalhamos para oferecer orientação clara, análise técnica e caminhos possíveis — sem promessas de resultado e sem simplificar o que exige atenção.</p>
+				</div>
+				<aside class="quote-card"><p>“Clareza para decidir. Estratégia para agir.”</p><small>Princípio de atuação</small></aside>
+			</section>
+
+			<section class="content-section" aria-labelledby="valores">
+				<div class="section-heading"><p class="section-kicker">Valores</p><h2 id="valores">O que orienta cada relação profissional.</h2></div>
+				<div class="card-grid">
+					<article class="card"><span class="card-number">01</span><h3>Escuta qualificada</h3><p>Tempo e espaço para compreender o caso antes de recomendar qualquer caminho.</p></article>
+					<article class="card"><span class="card-number">02</span><h3>Rigor técnico</h3><p>Pesquisa, análise e comunicação cuidadosas em cada etapa do trabalho.</p></article>
+					<article class="card"><span class="card-number">03</span><h3>Transparência</h3><p>Limites, riscos, alternativas e próximos passos apresentados com objetividade.</p></article>
+				</div>
+			</section>
+
+			<p class="demo-note">Dados institucionais demonstrativos: substitua esta apresentação pela história, localização e informações reais do escritório antes da publicação.</p>
+		</main>
+
+		<footer class="institutional-footer"><div class="institutional-footer-inner"><div class="footer-brand"><a class="brand-lockup" href="/"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vértice</span></a><p>Atuação jurídica informativa, cuidadosa e orientada por decisões responsáveis.</p></div><div><p class="footer-heading">Institucional</p><div class="footer-links"><a href="/sobre">Sobre</a><a href="/equipe">Equipe</a><a href="/areas-de-atuacao">Áreas de atuação</a></div></div><div><p class="footer-heading">Informações</p><div class="footer-links"><a href="/contato">Contato</a><a href="/politica-de-privacidade">Privacidade</a><a href="/termos">Termos de uso</a></div></div></div><div class="footer-bottom">© 2026 Vértice Advocacia · Conteúdo demonstrativo para apresentação institucional.</div></footer>
+	</div>
+</Layout>

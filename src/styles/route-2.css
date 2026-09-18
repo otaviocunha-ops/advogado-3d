@@ -1,0 +1,156 @@
+/* Variação /2: vinho profundo, marfim e vermelho-coral para uma presença jurídica mais assertiva. */
+
+.route-2 {
+	--route-2-ink: #17040b;
+	--route-2-wine: #4a0c1d;
+	--route-2-crimson: #b92f4b;
+	--route-2-coral: #ef5961;
+	--route-2-brass: #f1b85b;
+	--route-2-ivory: #fff1df;
+	--route-2-muted: #e0c2c2;
+	background: var(--route-2-ink);
+	color: var(--route-2-ivory);
+}
+
+.route-2 .brand {
+	color: var(--route-2-ivory);
+	text-decoration: none;
+}
+
+.route-2 .brand-mark {
+	margin-left: 0.5rem;
+	color: var(--route-2-coral);
+	font-size: 0.72em;
+	letter-spacing: 0.08em;
+}
+
+.route-2 .nav-link {
+	color: var(--route-2-ivory);
+}
+
+.route-2 .nav-link:hover,
+.route-2 .nav-link:focus-visible {
+	color: var(--route-2-coral);
+}
+
+.route-2 .contact-btn {
+	background: var(--route-2-coral);
+	color: var(--route-2-ink);
+	box-shadow: 0 0 0 1px rgba(239, 89, 97, 0.2), 0 0.7rem 2rem rgba(185, 47, 75, 0.22);
+}
+
+.route-2 .contact-btn:hover {
+	background: var(--route-2-brass);
+}
+
+.route-2 .btn-circle {
+	border-color: var(--route-2-ink);
+}
+
+.route-2 .hero-kicker {
+	margin: 0 0 1.25rem 60px;
+	color: var(--route-2-brass);
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.22em;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+.route-2 .hero-kicker span {
+	padding: 0 0.5rem;
+	color: var(--route-2-coral);
+}
+
+.route-2 .slide-title,
+.route-2 .closing-slogan {
+	color: var(--route-2-ivory);
+	text-shadow: 0 0 2rem rgba(239, 89, 97, 0.12);
+}
+
+.route-2 .slide-desc {
+	color: var(--route-2-muted);
+}
+
+.route-2 #slide-1 .slide-desc {
+	font-size: 17px;
+}
+
+.route-2 #slide-1 .desc-row {
+	display: block;
+}
+
+.route-2 #slide-1 .col-wide {
+	width: min(74vw, 60rem);
+	max-width: 60rem;
+	margin-left: 60px;
+}
+
+.route-2 .grid-horizontal-line,
+.route-2 .grid-lines {
+	display: none;
+}
+
+.route-2 .professional-sections {
+	--professional-navy: #17040b;
+	--professional-navy-soft: #2b0714;
+	--professional-ivory: #fff1df;
+	--professional-muted: #d8baba;
+	--professional-gold: #f1b85b;
+	--professional-burgundy: #b92f4b;
+	--professional-line: rgba(241, 184, 91, 0.24);
+	background:
+		radial-gradient(circle at 86% 14%, rgba(185, 47, 75, 0.42), transparent 31rem),
+		linear-gradient(180deg, #17040b 0%, #2b0714 48%, #110308 100%);
+}
+
+.route-2 .method {
+	background-color: rgba(74, 12, 29, 0.72);
+}
+
+.route-2 .positioning {
+	background: linear-gradient(130deg, rgba(185, 47, 75, 0.28), transparent 58%);
+}
+
+.route-2 .contact-card {
+	border-color: rgba(241, 184, 91, 0.38);
+	background: linear-gradient(115deg, rgba(185, 47, 75, 0.88), rgba(23, 4, 11, 0.42));
+}
+
+.route-2 .primary-action {
+	border-color: var(--route-2-brass);
+}
+
+.route-2 .primary-action:hover,
+.route-2 .primary-action:focus-visible {
+	background-color: var(--route-2-brass);
+	color: var(--route-2-ink);
+}
+
+.route-2 .trust-band,
+.route-2 .professional-footer {
+	background-color: #100207;
+}
+
+.route-2 .footer-logo,
+.route-2 .professional-footer {
+	color: var(--route-2-ivory);
+}
+
+@media (max-width: 760px) {
+	.route-2 .hero-kicker {
+		margin-left: 0;
+		font-size: 0.58rem;
+		letter-spacing: 0.14em;
+	}
+
+	.route-2 #slide-1 .col-wide {
+		width: auto;
+		max-width: 34rem;
+		margin-left: 0;
+	}
+
+	.route-2 #slide-1 .slide-desc {
+		font-size: 16px;
+	}
+}

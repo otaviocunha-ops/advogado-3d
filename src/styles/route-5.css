@@ -1,0 +1,145 @@
+/* V1 atmosphere + V2 editorial rhythm + V3 sculpture and two-layer reveal.
+   The stage and closing MUST remain transparent: only the institutional
+   layer is opaque. The shader and statue share the canvas beneath them. */
+.route-5 {
+	--v5-bronze: #c5976d;
+	--v5-paper: #f3f0ea;
+	background: #080808;
+	color: var(--v5-paper);
+}
+
+.route-5 .cinematic-stage,
+.route-5 .cinematic-container,
+.route-5 .closing-stage { background: transparent; }
+
+.route-5 .grid-lines,
+.route-5 .grid-horizontal-line,
+.route-5 .story-dashes { display: none; }
+
+.route-5 .brand-mark,
+.route-5 .v5-kicker,
+.route-5 .slide-metrics dd { color: var(--v5-bronze); }
+
+.route-5 .brand { text-decoration: none; }
+.route-5 .slide-title,
+.route-5 .closing-slogan { color: var(--v5-paper); text-shadow: 0 2px 28px #0006; }
+.route-5 .slide-title { font-size: clamp(4rem, 7.4vw, 9rem); letter-spacing: -0.025em; }
+.route-5 .slide-desc { color: #d2ceca; }
+.route-5 #slide-1 { bottom: 10%; }
+.route-5 #slide-1 .col-wide { width: min(39vw, 37rem); max-width: 37rem; }
+.route-5 #slide-1 .slide-desc { font-size: clamp(0.95rem, 1.1vw, 1.12rem); }
+.route-5 .v5-kicker {
+	margin: 0 0 1.4rem;
+	font-size: 0.65rem;
+	font-weight: 500;
+	letter-spacing: 0.23em;
+	text-transform: uppercase;
+	opacity: 0;
+	transition: opacity 600ms ease;
+}
+.route-5 #slide-1 .v5-kicker { margin-left: 60px; }
+.route-5 .slide.active .v5-kicker { opacity: 1; }
+.route-5 .v5-explore {
+	display: inline-flex;
+	gap: 1.8rem;
+	margin: 1.7rem 0 0 60px;
+	color: var(--v5-bronze);
+	font-size: 0.63rem;
+	letter-spacing: 0.16em;
+	text-decoration: none;
+	text-transform: uppercase;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 700ms ease;
+}
+.route-5 #slide-1.active .v5-explore { opacity: 1; visibility: visible; }
+.route-5 .v5-explore span { font-size: 1rem; }
+.route-5 .nav-link:hover,
+.route-5 .nav-link:focus-visible { color: var(--v5-bronze); }
+.route-5 .contact-btn,
+.route-5 .primary-action { --shimmer-color: var(--v5-bronze); }
+.route-5 #slide-2-img { aspect-ratio: 3 / 4; width: clamp(180px, 23vw, 370px); }
+.route-5 #slide-2-img img { filter: grayscale(1) contrast(1.08); }
+.route-5 .slide-title,
+.route-5 .slide-desc,
+.route-5 .brand,
+.route-5 .nav-link { transition: color 700ms ease, text-shadow 700ms ease; }
+.route-5.route-3-warm { --v5-bronze: #eda767; }
+.route-5.route-3-warm .slide-title,
+.route-5.route-3-warm .closing-slogan { color: #efad74; text-shadow: 0 0 36px #bb641b40; }
+.route-5.route-3-warm .slide-desc { color: #f0d8bf; }
+.route-5.route-3-warm .brand,
+.route-5.route-3-warm .nav-link { color: #eeb47e; }
+.route-5.route-3-warm #slide-2-img.active img,
+.route-5 #slide-2-img.active:hover img,
+.route-5 #slide-2-img.active:focus-visible img { filter: grayscale(0) saturate(1.15) contrast(1.08); }
+.route-5.route-3-warm #slide-2-img { box-shadow: 0 0 0 1px #d8945655, 0 0 65px #ad5c1b22; }
+.route-5 #slide-2-img:focus-visible { outline: 2px solid var(--v5-bronze); outline-offset: 6px; }
+.route-5.route-3-warm .contact-btn { --shimmer-background: #241208; --shimmer-color: #efad74; color: #ffe2c2; }
+.route-5.route-3-warm .cursor-inner,
+.route-5.route-3-warm .cursor-outer { border-color: #f3b16f; }
+.route-5 #slide-2 .slide-title { font-size: clamp(3.8rem, 7vw, 8.5rem); }
+.route-5 #slide-3 .slide-title { font-size: clamp(3.8rem, 6.5vw, 8rem); }
+.route-5 #slide-3 .slide-lead { top: 135px; }
+.route-5 .slide-metrics { width: min(16rem, 22vw); }
+.route-5 .slide-metrics dd { font-size: clamp(2rem, 3.1vw, 3.7rem); }
+
+/* The second layer is a deliberate light/dark editorial sequence. */
+.route-5 .professional-sections {
+	--professional-navy: #f3f0ea;
+	--professional-navy-soft: #eae6df;
+	--professional-ivory: #171716;
+	--professional-muted: #62605b;
+	--professional-gold: #916443;
+	--professional-line: #17171626;
+	background: var(--v5-paper);
+}
+.route-5 .positioning { background: #eae6df; }
+.route-5 .contact-card { background: #141413; color: var(--v5-paper); }
+.route-5 .contact-card .eyebrow { color: var(--v5-bronze); }
+.route-5 .team-section,
+.route-5 .legal-carousel-method { background: #0c0c0c; }
+.route-5 .team-kicker span,
+.route-5 .team-card-index,
+.route-5 .legal-carousel-kicker,
+.route-5 .legal-carousel-name { color: var(--v5-bronze); }
+.route-5 .legal-carousel-hud { --carousel-accent: var(--v5-bronze); }
+.route-5 .legal-carousel-canvas { filter: grayscale(1); }
+.route-5 .legal-carousel-frame { border: 0; box-shadow: none; }
+.route-5 .legal-carousel-frame::before,
+.route-5 .legal-carousel-frame::after { display: none; }
+.route-5 .team-card,
+.route-5 .team-card::before,
+.route-5 .team-card::after,
+.route-5 .team-card-image,
+.route-5 .team-card-image::after { border-radius: 0; }
+.route-5 .team-card { background: #171717; box-shadow: none; }
+.route-5 .team-card::after { background: linear-gradient(145deg, #c5976d22, #0003); }
+.route-5 .team-card:hover .team-card-image img { filter: grayscale(1) contrast(1.08); }
+.route-5 .trust-band,
+.route-5 .professional-footer { background: #080808; }
+.route-5 .professional-footer,
+.route-5 .footer-logo { color: var(--v5-paper); }
+.route-5 .closing-slogan { font-size: clamp(2.2rem, 6.2vw, 8rem); }
+.route-5 a:focus-visible,
+.route-5 button:focus-visible { outline: 2px solid var(--v5-bronze); outline-offset: 6px; }
+
+@media (max-width: 760px) {
+	.route-5 #slide-1 { bottom: 9%; }
+	.route-5 #slide-1 .v5-kicker,
+	.route-5 .v5-explore { margin-left: 0; }
+	.route-5 #slide-1 .col-wide { width: min(100%, 29rem); }
+	.route-5 .slide-title { font-size: clamp(3.5rem, 12vw, 5.7rem); }
+	.route-5 #slide-2 .slide-title,
+	.route-5 #slide-3 .slide-title { font-size: clamp(3.2rem, 11.5vw, 5rem); }
+	.route-5 #slide-2-img { width: 34vw; max-height: 27svh; }
+	.route-5 #slide-3 .slide-lead { top: 104px; }
+	.route-5 .slide-metrics { bottom: 5%; width: 44vw; }
+	.route-5 .v5-kicker { font-size: 0.56rem; letter-spacing: 0.15em; }
+	.route-5 .closing-slogan { white-space: normal; max-width: 12ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-5 .v5-kicker,
+	.route-5 .v5-explore { transition: none; }
+}

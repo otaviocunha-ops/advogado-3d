@@ -1,0 +1,741 @@
+---
+import LegalCarousel from './LegalCarousel.astro';
+import TeamSection from './TeamSection.astro';
+
+interface Props {
+	variant?: 'default' | 'carousel';
+	team?: boolean;
+	methodCards?: boolean;
+}
+
+const { variant = 'default', team = false, methodCards = false } = Astro.props;
+
+const practiceAreas = [
+	{
+		number: '01',
+		title: 'Empresarial',
+		description: 'Apoio jurídico para decisões societárias, contratos e relações comerciais que pedem visão de longo prazo.',
+	},
+	{
+		number: '02',
+		title: 'Cível estratégico',
+		description: 'Análise e condução de conflitos patrimoniais, contratuais e de responsabilidade civil com clareza de cenários.',
+	},
+	{
+		number: '03',
+		title: 'Família e sucessões',
+		description: 'Orientação cuidadosa em reorganizações familiares, planejamento sucessório e partilhas.',
+	},
+	{
+		number: '04',
+		title: 'Trabalhista',
+		description: 'Atuação preventiva e contenciosa para relações de trabalho mais previsíveis e bem documentadas.',
+	},
+];
+
+const methodSteps = [
+	{
+		number: '01',
+		title: 'Escuta e contexto',
+		description: 'Começamos pelos fatos, objetivos e riscos envolvidos — sem respostas prontas antes de entender o caso.',
+	},
+	{
+		number: '02',
+		title: 'Leitura estratégica',
+		description: 'Organizamos documentos, marcos e possibilidades para traduzir a complexidade em prioridades.',
+	},
+	{
+		number: '03',
+		title: 'Ação acompanhada',
+		description: 'Cada próximo passo é explicado com transparência, critérios técnicos e acompanhamento próximo.',
+	},
+];
+
+const principles = [
+	'Comunicação direta e compreensível',
+	'Análise individual de cada situação',
+	'Confidencialidade e responsabilidade profissional',
+];
+---
+
+<div class="professional-sections" data-professional-sections>
+	<section class="professional-section practice" id="areas-de-atuacao" aria-labelledby="practice-title">
+		<div class="section-shell">
+			<div class="section-intro">
+				<p class="eyebrow">Áreas de atuação <span aria-hidden="true">/</span> 01</p>
+				<h2 id="practice-title">Direito aplicado ao que está em jogo.</h2>
+				<p class="section-lead">Uma atuação jurídica consistente começa por reconhecer que nenhum caso existe fora do seu contexto.</p>
+			</div>
+
+			<div class="practice-grid" aria-label="Áreas de atuação do escritório">
+				{practiceAreas.map((area) => (
+					<article class="practice-card">
+						<p class="card-number">{area.number}</p>
+						<div>
+							<h3>{area.title}</h3>
+							<p>{area.description}</p>
+						</div>
+						<span class="card-arrow" aria-hidden="true">↗</span>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	{team && methodCards && <TeamSection method />}
+	{team ? <TeamSection /> : variant === 'carousel' ? <LegalCarousel /> : <section class="professional-section method" id="como-trabalhamos" aria-labelledby="method-title">
+		<div class="section-shell method-layout">
+			<div class="method-heading">
+				<p class="eyebrow">Método de trabalho <span aria-hidden="true">/</span> 02</p>
+				<h2 id="method-title">Precisão no processo. Presença nas decisões.</h2>
+				<p class="section-lead">A estratégia jurídica ganha força quando é construída com método e compartilhada com quem precisa decidir.</p>
+			</div>
+
+			<ol class="method-list">
+				{methodSteps.map((step) => (
+					<li class="method-item">
+						<span class="step-number">{step.number}</span>
+						<div>
+							<h3>{step.title}</h3>
+							<p>{step.description}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>}
+
+	<section class="professional-section positioning" id="sobre-o-escritorio" aria-labelledby="positioning-title">
+		<div class="section-shell positioning-layout">
+			<div>
+				<p class="eyebrow">Posicionamento <span aria-hidden="true">/</span> 03</p>
+				<h2 id="positioning-title">Sobriedade para orientar. Firmeza para sustentar.</h2>
+			</div>
+
+			<div class="positioning-copy">
+				<p class="large-copy">O Vértice Advocacia é uma identidade demonstrativa deste protótipo. A proposta é comunicar o direito com rigor técnico, linguagem acessível e respeito à singularidade de cada pessoa ou organização.</p>
+				<ul class="principles-list" aria-label="Princípios de atuação">
+					{principles.map((principle) => (
+						<li>
+							<span class="principle-mark" aria-hidden="true">+</span>
+							{principle}
+						</li>
+					))}
+				</ul>
+				<p class="demo-note"><span aria-hidden="true">i</span> Conteúdo institucional demonstrativo. Substitua esta apresentação por nome, equipe, inscrição na OAB e histórico verificáveis antes da publicação.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="professional-section contact" id="contato" aria-labelledby="contact-title">
+		<div class="section-shell contact-card">
+			<div class="contact-copy">
+				<p class="eyebrow">Próximo passo <span aria-hidden="true">/</span> 04</p>
+				<h2 id="contact-title">Uma conversa pode organizar o caminho.</h2>
+				<p>Conte, em linhas gerais, o que precisa de atenção. O primeiro contato serve para entender o contexto e avaliar a melhor forma de orientação.</p>
+			</div>
+			<a class="primary-action shimmer-button" href="mailto:contato@verticeadvocacia.example" aria-label="Enviar e-mail para iniciar uma conversa">
+				<span class="shimmer-label">Iniciar conversa</span> <span aria-hidden="true">↗</span>
+			</a>
+		</div>
+		<p class="contact-disclaimer">Canal demonstrativo: contato@verticeadvocacia.example. Troque pelo e-mail oficial do escritório antes de publicar.</p>
+	</section>
+
+	<aside class="trust-band" aria-label="Informações de confiança">
+		<div class="trust-shell">
+			<p><span class="trust-dot" aria-hidden="true"></span> Atendimento com hora marcada</p>
+			<p><span class="trust-dot" aria-hidden="true"></span> Presencial e remoto</p>
+			<p><span class="trust-dot" aria-hidden="true"></span> Conteúdo informativo</p>
+			<p class="trust-demo">Dados demonstrativos do protótipo</p>
+		</div>
+	</aside>
+
+	<footer class="professional-footer">
+		<div class="footer-shell">
+			<div class="footer-brand">
+				<a class="footer-logo" href="/" aria-label="Vértice Advocacia — início">Vértice</a>
+				<p>Direito que sustenta decisões.</p>
+			</div>
+			<nav class="footer-nav" aria-label="Navegação institucional">
+				<a href="/sobre">Sobre o escritório</a>
+				<a href="/equipe">Equipe</a>
+				<a href="/areas-de-atuacao">Áreas de atuação</a>
+				<a href="/contato">Contato</a>
+			</nav>
+			<div class="footer-legal">
+				<a href="/politica-de-privacidade">Privacidade</a>
+				<a href="/termos">Termos de uso</a>
+				<span>© 2026 Vértice Advocacia · protótipo demonstrativo</span>
+			</div>
+		</div>
+	</footer>
+</div>
+
+<style>
+	.professional-sections {
+		--professional-navy: #090403;
+		--professional-navy-soft: #1a0b08;
+		--professional-ivory: #f3eadf;
+		--professional-muted: #c5b7aa;
+		--professional-gold: #e7d2a4;
+		--professional-burgundy: #6d3028;
+		--professional-line: rgba(231, 210, 164, 0.2);
+		--immersion-radius: 52px;
+		--immersion-inset: 7.5%;
+		position: relative;
+		z-index: 30;
+		margin-right: auto;
+		margin-left: auto;
+		width: 100%;
+		/* A imersao e feita com clip-path (composicao pura) em vez de `width`:
+		   animar `width` reflui toda a subarvore institucional a cada frame e
+		   forca o ResizeObserver do carrossel a realocar os render targets. */
+		clip-path: inset(0 var(--immersion-inset) round var(--immersion-radius));
+		color: var(--professional-ivory);
+		background:
+			radial-gradient(circle at 86% 18%, rgba(142, 61, 35, 0.24), transparent 30rem),
+			linear-gradient(180deg, #090403 0%, #1a0b08 48%, #090403 100%);
+		font-family: 'Outfit', sans-serif;
+		isolation: isolate;
+		overflow: hidden;
+	}
+
+	.section-shell {
+		width: min(1180px, calc(100% - 8rem));
+		margin: 0 auto;
+	}
+
+	.professional-section {
+		padding: clamp(6rem, 11vw, 11rem) 0;
+		border-bottom: 1px solid var(--professional-line);
+	}
+
+	.eyebrow {
+		margin: 0 0 1.5rem;
+		color: var(--professional-gold);
+		font-size: 0.68rem;
+		font-weight: 600;
+		letter-spacing: 0.24em;
+		line-height: 1.5;
+		text-transform: uppercase;
+	}
+
+	.eyebrow span {
+		padding: 0 0.55rem;
+		color: rgba(231, 210, 164, 0.45);
+	}
+
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		max-width: 15ch;
+		margin-bottom: 1.6rem;
+		font-family: 'Italiana', Georgia, serif;
+		font-size: clamp(2.8rem, 6vw, 5.7rem);
+		font-weight: 400;
+		letter-spacing: -0.045em;
+		line-height: 0.94;
+	}
+
+	h3 {
+		margin-bottom: 0.75rem;
+		font-family: 'Italiana', Georgia, serif;
+		font-size: clamp(1.45rem, 2.2vw, 2rem);
+		font-weight: 400;
+		line-height: 1;
+	}
+
+	.section-lead {
+		max-width: 29rem;
+		margin-bottom: 0;
+		color: var(--professional-muted);
+		font-size: 1rem;
+		font-weight: 300;
+		line-height: 1.7;
+	}
+
+	.practice .section-intro {
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+		column-gap: 5rem;
+		align-items: end;
+		margin-bottom: 5rem;
+	}
+
+	.practice .eyebrow {
+		grid-column: 1 / -1;
+		margin-bottom: 3rem;
+	}
+
+	.practice h2 {
+		margin-bottom: 0;
+	}
+
+	.practice .section-lead {
+		padding-bottom: 0.25rem;
+	}
+
+	.practice-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-top: 1px solid var(--professional-line);
+		border-left: 1px solid var(--professional-line);
+	}
+
+	.practice-card {
+		position: relative;
+		display: flex;
+		min-height: 20rem;
+		padding: 1.5rem;
+		border-right: 1px solid var(--professional-line);
+		border-bottom: 1px solid var(--professional-line);
+		flex-direction: column;
+		justify-content: space-between;
+		transition: background-color 260ms ease, transform 260ms ease;
+	}
+
+	.practice-card:hover {
+		background-color: rgba(109, 48, 40, 0.22);
+		transform: translateY(-0.35rem);
+	}
+
+	.card-number,
+	.step-number {
+		color: var(--professional-gold);
+		font-size: 0.68rem;
+		letter-spacing: 0.18em;
+	}
+
+	.practice-card h3 {
+		max-width: 8ch;
+	}
+
+	.practice-card p:not(.card-number) {
+		max-width: 16rem;
+		margin-bottom: 0;
+		color: var(--professional-muted);
+		font-size: 0.86rem;
+		font-weight: 300;
+		line-height: 1.65;
+	}
+
+	.card-arrow {
+		position: absolute;
+		right: 1.5rem;
+		bottom: 1.5rem;
+		color: var(--professional-gold);
+		font-size: 1.2rem;
+		transition: transform 260ms ease;
+	}
+
+	.practice-card:hover .card-arrow {
+		transform: translate(0.2rem, -0.2rem);
+	}
+
+	.method {
+		background-color: rgba(38, 16, 11, 0.58);
+	}
+
+	.method-layout,
+	.positioning-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(3rem, 9vw, 10rem);
+	}
+
+	.method-heading h2 {
+		max-width: 10ch;
+	}
+
+	.method-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.method-item {
+		display: grid;
+		grid-template-columns: 3rem 1fr;
+		gap: 1.5rem;
+		padding: 1.7rem 0;
+		border-top: 1px solid var(--professional-line);
+	}
+
+	.method-item:last-child {
+		border-bottom: 1px solid var(--professional-line);
+	}
+
+	.method-item h3 {
+		margin-bottom: 0.65rem;
+	}
+
+	.method-item p {
+		max-width: 26rem;
+		margin-bottom: 0;
+		color: var(--professional-muted);
+		font-size: 0.9rem;
+		font-weight: 300;
+		line-height: 1.65;
+	}
+
+	.positioning {
+		background: linear-gradient(130deg, rgba(109, 48, 40, 0.2), transparent 55%);
+	}
+
+	.positioning h2 {
+		max-width: 9ch;
+	}
+
+	.large-copy {
+		max-width: 38rem;
+		margin-bottom: 2.5rem;
+		color: var(--professional-ivory);
+		font-family: 'Playfair Display', Georgia, serif;
+		font-size: clamp(1.35rem, 2.2vw, 2rem);
+		font-style: italic;
+		line-height: 1.35;
+	}
+
+	.principles-list {
+		margin: 0 0 2.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.principles-list li {
+		display: flex;
+		gap: 0.75rem;
+		padding: 0.85rem 0;
+		border-top: 1px solid var(--professional-line);
+		color: var(--professional-muted);
+		font-size: 0.9rem;
+		font-weight: 300;
+		line-height: 1.5;
+	}
+
+	.principles-list li:last-child {
+		border-bottom: 1px solid var(--professional-line);
+	}
+
+	.principle-mark {
+		color: var(--professional-gold);
+	}
+
+	.demo-note,
+	.contact-disclaimer {
+		color: rgba(243, 234, 223, 0.55);
+		font-size: 0.72rem;
+		font-weight: 300;
+		line-height: 1.6;
+	}
+
+	.demo-note {
+		display: flex;
+		gap: 0.7rem;
+		max-width: 35rem;
+		margin-bottom: 0;
+	}
+
+	.demo-note span {
+		display: inline-grid;
+		flex: 0 0 1.1rem;
+		width: 1.1rem;
+		height: 1.1rem;
+		border: 1px solid rgba(231, 210, 164, 0.5);
+		border-radius: 50%;
+		place-items: center;
+		color: var(--professional-gold);
+		font-size: 0.65rem;
+	}
+
+	.contact {
+		padding-bottom: 4rem;
+	}
+
+	.contact-card {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 3rem;
+		padding: clamp(2rem, 5vw, 5rem);
+		border: 1px solid var(--professional-line);
+		background: linear-gradient(115deg, rgba(109, 48, 40, 0.72), rgba(9, 4, 3, 0.35));
+	}
+
+	.contact-copy h2 {
+		max-width: 11ch;
+	}
+
+	.contact-copy > p:last-child {
+		max-width: 29rem;
+		margin-bottom: 0;
+		color: var(--professional-muted);
+		font-size: 0.95rem;
+		font-weight: 300;
+		line-height: 1.7;
+	}
+
+	.primary-action {
+		display: inline-flex;
+		align-items: center;
+		gap: 2rem;
+		flex: 0 0 auto;
+		padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+		border: 1px solid var(--professional-gold);
+		color: var(--professional-ivory);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-decoration: none;
+		text-transform: uppercase;
+		transition: background-color 220ms ease, color 220ms ease;
+	}
+
+	.primary-action span {
+		font-size: 1.2rem;
+		font-weight: 300;
+	}
+
+	.primary-action:hover,
+	.primary-action:focus-visible {
+		background-color: var(--professional-gold);
+		color: #090403;
+	}
+
+	.primary-action:focus-visible,
+	.practice-card:focus-within {
+		outline: 2px solid var(--professional-gold);
+		outline-offset: 4px;
+	}
+
+	.contact-disclaimer {
+		width: min(1180px, calc(100% - 8rem));
+		margin: 1rem auto 0;
+		text-align: right;
+	}
+
+	.trust-band {
+		background-color: #060201;
+	}
+
+	.trust-shell {
+		display: flex;
+		width: min(1180px, calc(100% - 8rem));
+		margin: 0 auto;
+		padding: 1.35rem 0;
+		gap: 2rem;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.trust-shell p {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0;
+		color: rgba(243, 234, 223, 0.72);
+		font-size: 0.68rem;
+		font-weight: 400;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.trust-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 50%;
+		background-color: var(--professional-gold);
+		box-shadow: 0 0 0 0.25rem rgba(231, 210, 164, 0.1);
+	}
+
+	.trust-shell .trust-demo {
+		color: rgba(231, 210, 164, 0.58);
+	}
+
+	.professional-footer {
+		background-color: #040201;
+	}
+
+	.footer-shell {
+		display: grid;
+		width: min(1180px, calc(100% - 8rem));
+		margin: 0 auto;
+		padding: 3.5rem 0 2rem;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem 4rem;
+	}
+
+	.footer-logo {
+		color: var(--professional-ivory);
+		font-family: 'Italiana', Georgia, serif;
+		font-size: 2rem;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+	}
+
+	.footer-brand p {
+		margin: 0.5rem 0 0;
+		color: var(--professional-muted);
+		font-size: 0.82rem;
+		font-weight: 300;
+	}
+
+	.footer-nav {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.7rem 2rem;
+		align-content: start;
+	}
+
+	.footer-nav a,
+	.footer-legal a,
+	.footer-legal span {
+		color: var(--professional-muted);
+		font-size: 0.72rem;
+		font-weight: 300;
+		line-height: 1.5;
+		text-decoration: none;
+		transition: color 180ms ease;
+	}
+
+	.footer-nav a:hover,
+	.footer-nav a:focus-visible,
+	.footer-legal a:hover,
+	.footer-legal a:focus-visible {
+		color: var(--professional-gold);
+	}
+
+	.footer-legal {
+		display: flex;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--professional-line);
+		grid-column: 1 / -1;
+		gap: 1.2rem;
+		flex-wrap: wrap;
+	}
+
+	.footer-legal span {
+		margin-left: auto;
+		color: rgba(243, 234, 223, 0.45);
+	}
+
+	@media (max-width: 900px) {
+		.section-shell,
+		.contact-disclaimer,
+		.trust-shell,
+		.footer-shell {
+			width: min(100% - 3rem, 680px);
+		}
+
+		.practice .section-intro,
+		.method-layout,
+		.positioning-layout {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+
+		.practice .eyebrow {
+			margin-bottom: 1.5rem;
+		}
+
+		.practice-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.method-heading h2,
+		.positioning h2 {
+			max-width: 13ch;
+		}
+
+		.contact-card {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.trust-shell {
+			flex-wrap: wrap;
+			justify-content: flex-start;
+		}
+
+		.footer-shell {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.professional-section {
+			padding: 5rem 0;
+		}
+
+		.section-shell,
+		.contact-disclaimer,
+		.trust-shell,
+		.footer-shell {
+			width: calc(100% - 2.25rem);
+		}
+
+		h2 {
+			font-size: clamp(2.65rem, 15vw, 4.2rem);
+		}
+
+		.practice .section-intro {
+			margin-bottom: 3rem;
+		}
+
+		.practice-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.practice-card {
+			min-height: 16rem;
+		}
+
+		.contact-card {
+			padding: 1.6rem;
+		}
+
+		.primary-action {
+			width: 100%;
+			justify-content: space-between;
+		}
+
+		.contact-disclaimer {
+			text-align: left;
+		}
+
+		.trust-shell {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+
+		.trust-shell .trust-demo {
+			grid-column: 1 / -1;
+		}
+
+		.footer-nav {
+			grid-template-columns: 1fr;
+		}
+
+		.footer-legal {
+			gap: 0.7rem 1rem;
+		}
+
+		.footer-legal span {
+			margin-left: 0;
+			flex-basis: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.practice-card,
+		.card-arrow,
+		.primary-action {
+			transition: none;
+		}
+ 	}
+</style>

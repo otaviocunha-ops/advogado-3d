@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProfessionalSections from '../components/ProfessionalSections.astro';
+import Beams from '../components/Beams.jsx';
+import '../styles/laocoon.css';
+import '../styles/route-2.css';
+import '../styles/route-3.css';
+---
+
+<Layout
+	title="Vértice Advocacia — Direito que sustenta decisões"
+	description="Atuação jurídica estratégica para proteger o que importa, transformar complexidade em clareza e sustentar decisões."
+	bodyClass="route-2 route-3"
+	themeColor="#17040b"
+>
+	<div class="route-3-beams-background" aria-hidden="true">
+		<Beams
+			beamWidth={2}
+			beamHeight={15}
+			beamNumber={12}
+			lightColor="#ffffff"
+			speed={2}
+			noiseIntensity={1.75}
+			scale={0.2}
+			rotation={0}
+			scrollRotation={18}
+			scrollWidth={0.38}
+			client:load
+		/>
+	</div>
+
+	<div class="cursor-inner" aria-hidden="true"></div>
+	<div class="cursor-outer" aria-hidden="true"></div>
+
+	<div class="cinematic-track" data-cinematic-track>
+		<div class="cinematic-pin">
+			<div class="cinematic-stage">
+				<div class="cinematic-container">
+					<div class="main-header">
+						<div class="brand">Vértice</div>
+						<nav class="header-nav" aria-label="Navegação da apresentação">
+							<a href="#beat-1" class="nav-link">Atuação</a>
+							<a href="#beat-2" class="nav-link">Estratégia</a>
+							<a href="#beat-3" class="nav-link">Prática</a>
+							<a href="#beat-4" class="nav-link">Princípios</a>
+						</nav>
+						<div class="header-actions">
+							<a href="#contato" class="contact-btn shimmer-button"><span class="shimmer-label">Fale conosco</span> <span class="btn-circle" aria-hidden="true"></span></a>
+						</div>
+					</div>
+
+					<section class="slide" id="slide-1" aria-labelledby="title-1">
+						<h1 class="slide-title" id="title-1">Defesa <br />com propósito</h1>
+						<div class="desc-row">
+							<p class="slide-desc col-wide">Protegemos o que importa com escuta, precisão técnica e estratégia. Do diagnóstico à decisão final, transformamos complexidade em clareza e segurança para pessoas, empresas e legados.</p>
+						</div>
+					</section>
+
+					<div class="slide-image-mask" id="slide-2-img" aria-hidden="true">
+						<img src="https://preview.redd.it/no-pun-intended-but-harvey-specter-had-great-suits-v0-1u4gwa5yfpve1.jpg?width=640&amp;crop=smart&amp;auto=webp&amp;s=79534ab326915df4658c32d3876dcbbac7fa8a3b" alt="Harvey Specter usando terno" />
+					</div>
+
+					<section class="slide" id="slide-2" aria-labelledby="title-2">
+						<h2 class="slide-title" id="title-2">Direito <br />com clareza</h2>
+						<p class="slide-desc">Cada conflito pede uma perspectiva própria. Investigamos os fatos, antecipamos cenários e traduzimos o direito em decisões conscientes.</p>
+					</section>
+
+					<section class="slide" id="slide-3" aria-labelledby="title-3">
+						<div class="slide-lead">
+							<p class="slide-title" id="title-3">Estratégia <br />em movimento</p>
+							<p class="slide-desc">Negociar, prevenir ou litigar: cada escolha tem seu momento. Nossa prática combina presença, agilidade e firmeza para mover o caso na direção certa.</p>
+						</div>
+
+						<dl class="slide-metrics" aria-label="A prática em números">
+							<div class="metric">
+								<dd>18</dd>
+								<dt>anos de atuação</dt>
+							</div>
+							<div class="metric">
+								<dd>320</dd>
+								<dt>casos conduzidos</dt>
+							</div>
+							<div class="metric">
+								<dd>6</dd>
+								<dt>áreas de prática</dt>
+							</div>
+						</dl>
+					</section>
+
+					<section class="slide" id="slide-4" aria-hidden="true"></section>
+				</div>
+			</div>
+		</div>
+
+		<div class="cinematic-beat" id="beat-1" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-2" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-3" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-4" aria-hidden="true"></div>
+	</div>
+
+	<canvas id="webgl" aria-label="Escultura interativa da Justiça"></canvas>
+
+	<ProfessionalSections variant="carousel" team />
+	<section class="closing-stage" data-closing-stage aria-labelledby="closing-title">
+		<h2 class="closing-slogan" id="closing-title">Decisões que permanecem.</h2>
+	</section>
+</Layout>
+
+<script src="../scripts/laocoon.js"></script>

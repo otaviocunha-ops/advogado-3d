@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = 'Página não encontrada | Vértice Advocacia';
+const description = 'A página que você procura não foi encontrada. Volte ao início ou consulte as áreas institucionais da Vértice Advocacia.';
+---
+
+<Layout title={title} description={description} noindex>
+	<link rel="stylesheet" href="/institucional.css" />
+	<div class="institutional-shell">
+		<header class="institutional-header"><div class="header-inner"><a class="brand-lockup" href="/" aria-label="Vértice Advocacia — início"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vértice</span></a><nav class="site-nav" aria-label="Navegação principal"><a href="/sobre">Sobre</a><a href="/equipe">Equipe</a><a href="/areas-de-atuacao">Atuação</a><a href="/contato">Contato</a></nav><a class="header-cta" href="/contato">Fale conosco</a></div></header>
+		<main class="page-container not-found"><div class="not-found-inner"><p class="not-found-code">ERRO 404</p><h1>Este caminho não está nos autos.</h1><p>A página que você tentou acessar não foi encontrada. Retorne ao início ou escolha uma seção institucional para continuar.</p><div class="not-found-actions"><a class="button-primary" href="/">Voltar ao início</a><a class="button-secondary" href="/contato">Fale conosco</a></div></div></main>
+		<footer class="institutional-footer"><div class="institutional-footer-inner"><div class="footer-brand"><a class="brand-lockup" href="/"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name">Vértice</span></a><p>Atuação jurídica informativa, cuidadosa e orientada por decisões responsáveis.</p></div><div><p class="footer-heading">Institucional</p><div class="footer-links"><a href="/sobre">Sobre</a><a href="/equipe">Equipe</a><a href="/areas-de-atuacao">Áreas de atuação</a></div></div><div><p class="footer-heading">Informações</p><div class="footer-links"><a href="/contato">Contato</a><a href="/politica-de-privacidade">Privacidade</a><a href="/termos">Termos de uso</a></div></div></div><div class="footer-bottom">© 2026 Vértice Advocacia · Conteúdo demonstrativo para apresentação institucional.</div></footer>
+	</div>
+</Layout>

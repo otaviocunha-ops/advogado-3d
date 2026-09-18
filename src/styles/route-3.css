@@ -1,0 +1,609 @@
+/* V3: o background Beams ocupa a cena inteira sem interferir na composição da V2. */
+
+.route-3 {
+	background: #000000;
+	color: #f5f5f5;
+}
+
+.route-3-beams-background {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 1.65s cubic-bezier(0.18, 0.9, 0.22, 1), filter 700ms ease;
+}
+
+.route-3.route-3-intro-ready .route-3-beams-background {
+	opacity: 1;
+}
+
+.route-3 .nav-link,
+.route-3 .slide-title,
+.route-3 .closing-slogan,
+.route-3 .brand {
+	color: #f5f5f5;
+}
+
+.route-3 .nav-link:hover,
+.route-3 .nav-link:focus-visible {
+	color: #ffffff;
+}
+
+.route-3 .contact-btn {
+	--shimmer-background: #050505;
+	--shimmer-color: #d8d8d8;
+	background: transparent;
+	border-radius: 0;
+	color: #f5f5f5;
+	box-shadow: 0 0.7rem 2rem rgba(0, 0, 0, 0.3);
+}
+
+.route-3 .contact-btn:hover {
+	background: transparent;
+	color: #ffffff;
+}
+
+.route-3 .btn-circle {
+	border-color: rgba(255, 255, 255, 0.7);
+}
+
+.route-3 .slide-title,
+.route-3 .closing-slogan {
+	text-shadow: 0 0 2rem rgba(255, 255, 255, 0.08);
+}
+
+.route-3 .slide-desc {
+	color: #c9c9c9;
+}
+
+.route-3 #slide-2-img img {
+	filter: grayscale(1) contrast(1.1);
+	transition: filter 500ms ease, transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.route-3 #slide-2-img.active {
+	pointer-events: auto;
+}
+
+.route-3 #slide-2-img.active:hover img {
+	filter: grayscale(0) contrast(1.08) saturate(1.08);
+}
+
+/* O canvas pode ficar acima da imagem durante o scrub; o estado controlado
+   pelo pointermove mantém o tratamento do Harvey funcionando mesmo assim. */
+.route-3-warm #slide-2-img.active img {
+	filter: grayscale(0) contrast(1.08) saturate(1.08);
+}
+
+/* Segunda camada invertida: era preta com texto branco, agora e branca com
+   texto preto. O cartao de contato permanece escuro de proposito, como um
+   bloco de destaque sobre a pagina clara; por isso ganha overrides proprios
+   de cor logo abaixo. */
+.route-3 .professional-sections {
+	--professional-navy: #ffffff;
+	--professional-navy-soft: #f2f2f2;
+	--professional-ivory: #0a0a0a;
+	--professional-muted: #5c5c5c;
+	--professional-gold: #0a0a0a;
+	--professional-burgundy: #2a2a2a;
+	--professional-line: rgba(10, 10, 10, 0.14);
+	background: #ffffff;
+}
+
+.route-3 .practice-card:hover {
+	background-color: rgba(10, 10, 10, 0.05);
+}
+
+.route-3 .method,
+.route-3 .positioning {
+	background: #f5f5f5;
+}
+
+.route-3 .demo-note,
+.route-3 .contact-disclaimer {
+	color: rgba(10, 10, 10, 0.55);
+}
+
+.route-3 .demo-note span {
+	border-color: rgba(10, 10, 10, 0.32);
+}
+
+.route-3 .contact-card {
+	border-color: rgba(255, 255, 255, 0.36);
+	background: linear-gradient(115deg, #252525, #070707);
+	color: #f5f5f5;
+}
+
+.route-3 .contact-copy > p:last-child {
+	color: rgba(245, 245, 245, 0.68);
+}
+
+.route-3 .primary-action {
+	--shimmer-background: #050505;
+	--shimmer-color: #d8d8d8;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	color: #f5f5f5;
+}
+
+.route-3 .legal-carousel-modal-close {
+	border-radius: 0;
+}
+
+.route-3 .primary-action:hover,
+.route-3 .primary-action:focus-visible {
+	background: transparent;
+	color: #ffffff;
+}
+
+.route-3 .shimmer-button {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	border: 0;
+	/* Fio permanente por baixo do feixe: o botão continua legível como botão
+	   nos ~320° em que o rastro não está passando. */
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0.7rem 2rem rgba(0, 0, 0, 0.35);
+}
+
+.route-3 .shimmer-button::before {
+	position: absolute;
+	top: -180%;
+	left: -180%;
+	width: 460%;
+	height: 460%;
+	z-index: 0;
+	background: conic-gradient(
+		from 0deg,
+		transparent 0deg 320deg,
+		var(--shimmer-color) 336deg,
+		#ffffff 348deg,
+		var(--shimmer-color) 354deg,
+		transparent 360deg
+	);
+	content: '';
+	pointer-events: none;
+	transform: rotate(0deg);
+	transform-origin: center;
+	animation: route-3-shimmer-border 3s linear infinite;
+}
+
+.route-3 .shimmer-button::after {
+	position: absolute;
+	inset: 1px;
+	z-index: 1;
+	border-radius: inherit;
+	background: var(--shimmer-background);
+	content: '';
+	pointer-events: none;
+}
+
+.route-3 .shimmer-button > * {
+	position: relative;
+	z-index: 2;
+}
+
+.route-3 .shimmer-label {
+	display: inline-block;
+}
+
+@keyframes route-3-shimmer-border {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-3 .shimmer-button::before {
+		animation: none;
+	}
+}
+
+.route-3 .trust-band,
+.route-3 .professional-footer {
+	background-color: #000000;
+}
+
+.route-3 .legal-carousel-method {
+	border-bottom-color: rgba(255, 255, 255, 0.2);
+	background: #050505;
+}
+
+.route-3 .legal-carousel-hud {
+	--carousel-accent: #ffffff;
+	color: #f5f5f5;
+}
+
+.route-3 .legal-carousel-vignette {
+	background:
+		radial-gradient(120% 90% at 50% 42%, transparent 36%, rgba(0, 0, 0, 0.2) 78%, rgba(0, 0, 0, 0.8) 100%),
+		linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 30%, transparent 65%, rgba(0, 0, 0, 0.58));
+}
+
+.route-3 .legal-carousel-frame {
+	border-color: rgba(255, 255, 255, 0.22);
+	box-shadow: inset 0 0 80px rgba(255, 255, 255, 0.08);
+}
+
+.route-3 .legal-carousel-frame::before,
+.route-3 .legal-carousel-frame::after {
+	border-color: rgba(255, 255, 255, 0.76);
+}
+
+.route-3 .legal-carousel-kicker,
+.route-3 .legal-carousel-name,
+.route-3 .legal-carousel-mast h2,
+.route-3 .legal-carousel-modal-card h3 {
+	color: #f5f5f5;
+}
+
+.route-3 .legal-carousel-kicker span,
+.route-3 .legal-carousel-sub,
+.route-3 .legal-carousel-counter i,
+.route-3 .legal-carousel-counter .legal-carousel-total,
+.route-3 .legal-carousel-hint {
+	color: rgba(245, 245, 245, 0.58);
+}
+
+.route-3 .legal-carousel-dots i {
+	background: rgba(255, 255, 255, 0.28);
+}
+
+.route-3 .legal-carousel-dots i.-on {
+	background: #ffffff;
+	box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.route-3 .legal-carousel-hint span {
+	background: rgba(255, 255, 255, 0.72);
+}
+
+.route-3 .legal-carousel-loading {
+	color: rgba(245, 245, 245, 0.72);
+}
+
+.route-3 .legal-carousel-card-label {
+	color: rgba(245, 245, 245, 0.76);
+}
+
+.route-3 .legal-carousel-modal-scrim {
+	background: rgba(0, 0, 0, 0.78);
+}
+
+.route-3 .legal-carousel-modal-card {
+	border-color: rgba(255, 255, 255, 0.34);
+	background: linear-gradient(165deg, #292929, #050505);
+}
+
+.route-3 .legal-carousel-modal-close {
+	border-color: rgba(255, 255, 255, 0.24);
+	background: rgba(255, 255, 255, 0.04);
+	color: #f5f5f5;
+}
+
+.route-3 .legal-carousel-modal-close:hover,
+.route-3 .legal-carousel-modal-close:focus-visible {
+	background: #ffffff;
+	color: #000000;
+}
+
+.route-3 .legal-carousel-modal-eyebrow,
+.route-3 .legal-carousel-modal-tags span {
+	color: #f5f5f5;
+}
+
+.route-3 .legal-carousel-modal-tags span {
+	border-color: rgba(255, 255, 255, 0.26);
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.route-3 .legal-carousel-modal-bio {
+	color: rgba(245, 245, 245, 0.72);
+}
+
+/* ---------------------------------------------------------------
+   V3 — composição do slide 2
+   Retrato alto na primeira coluna, título e parágrafo compartilhando o eixo
+   da segunda coluna: uma escada editorial (imagem → título → texto) em vez
+   do zigue-zague entre colunas distantes.
+   --------------------------------------------------------------- */
+
+.route-3 #slide-2-img {
+	aspect-ratio: 3 / 4;
+	max-height: calc(100vh - 220px);
+}
+
+/* Bloco de texto ancorado na margem direita: contrapeso do retrato à
+   esquerda, com a escultura respirando no meio. */
+.route-3 #slide-2 {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	padding-right: 60px;
+	text-align: right;
+}
+
+.route-3 #slide-2 .slide-title {
+	margin-left: 0;
+}
+
+/* O parágrafo desce para baixo do título, no mesmo eixo direito, com um fio
+   de abertura que amarra os dois blocos. */
+.route-3 #slide-2 .slide-desc {
+	width: min(34ch, 26vw);
+	max-width: none;
+	margin-left: 0;
+	padding-top: 1.4rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.24);
+	position: relative;
+	text-shadow: 0 0.15rem 1.4rem rgba(0, 0, 0, 0.85);
+}
+
+/* Véu esfumado atrás do parágrafo: invisível sobre o fundo preto, segura a
+   leitura nas larguras em que a escultura cresce e passa por trás do texto. */
+.route-3 #slide-2 .slide-desc::before {
+	position: absolute;
+	inset: -1.2rem -1.6rem -1.6rem -4rem;
+	z-index: -1;
+	background: radial-gradient(
+		130% 100% at 100% 50%,
+		rgba(0, 0, 0, 0.68),
+		rgba(0, 0, 0, 0.42) 58%,
+		transparent 100%
+	);
+	content: '';
+	pointer-events: none;
+}
+
+/* Abaixo de ~1280px a coluna da imagem encolhe enquanto o título mantém o
+   corpo fixo de 116px: o retrato volta ao quadrado para não colidir. */
+@media (min-width: 761px) and (max-width: 1280px) {
+	.route-3 #slide-2-img {
+		aspect-ratio: 1 / 1;
+	}
+}
+
+@media (max-width: 760px) {
+	.route-3 #slide-2-img {
+		aspect-ratio: 4 / 5;
+		max-height: 46vh;
+	}
+
+	/* Sem espaço lateral no celular, o bloco volta a alinhar à esquerda. */
+	.route-3 #slide-2 {
+		align-items: stretch;
+		padding-right: 0;
+		text-align: left;
+	}
+
+	.route-3 #slide-2 .slide-desc {
+		width: auto;
+		max-width: 34rem;
+		margin-left: 0;
+	}
+}
+
+/* Estado quente acionado pelo hover da imagem do Harvey na segunda dobra. */
+.route-3-warm {
+	background-color: #100805;
+}
+
+.route-3-warm .route-3-beams-background {
+	filter: sepia(0.48) saturate(1.55) hue-rotate(346deg) brightness(1.06);
+}
+
+.route-3-warm .nav-link,
+.route-3-warm .slide-title,
+.route-3-warm .closing-slogan,
+.route-3-warm .brand {
+	color: #fff0dc;
+}
+
+.route-3-warm .slide-desc {
+	color: #d9bda5;
+}
+
+.route-3-warm .professional-sections,
+.route-3-warm .team-section {
+	background-color: #100805;
+	color: #fff0dc;
+}
+
+.route-3-warm .team-kicker,
+.route-3-warm .team-card-meta p,
+.route-3-warm .team-card-focus {
+	color: rgba(255, 240, 220, 0.62);
+}
+
+.route-3-warm .team-kicker span,
+.route-3-warm .team-card-index {
+	color: #f2ad6c;
+}
+
+.route-3-warm .team-card-image::after,
+.route-3-warm .team-card-meta {
+	border-color: rgba(242, 173, 108, 0.34);
+}
+
+.route-3-warm .professional-sections {
+	--professional-ivory: #fff0dc;
+	--professional-muted: #d9bda5;
+	--professional-gold: #f2ad6c;
+	--professional-line: rgba(242, 173, 108, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-3-beams-background {
+		opacity: 1;
+		transition: none;
+	}
+}
+
+/* ---------------------------------------------------------------
+   V3 — composição do slide 3
+   O slide vira uma moldura de tela cheia com dois pesos nos cantos opostos:
+   título + texto no alto à esquerda, números da prática embaixo à direita.
+   --------------------------------------------------------------- */
+
+.route-3 #slide-3 {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	max-width: none;
+}
+
+.route-3 #slide-3 .slide-lead {
+	position: absolute;
+	top: 130px;
+	left: 60px;
+	max-width: min(52vw, 46rem);
+}
+
+.route-3 #slide-3 .slide-title {
+	white-space: nowrap;
+}
+
+.route-3 #slide-3 .slide-desc {
+	width: min(34ch, 30vw);
+	max-width: none;
+	margin-left: 0;
+	padding-top: 1.4rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.24);
+	text-shadow: 0 0.15rem 1.4rem rgba(0, 0, 0, 0.85);
+}
+
+/* Coluna estreita colada na margem direita: cabe no vão livre ao lado da
+   escultura em qualquer largura, ao contrário de uma faixa horizontal. */
+.route-3 .slide-metrics {
+	position: absolute;
+	right: 60px;
+	bottom: 12%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	width: min(15rem, 22vw);
+	text-align: right;
+}
+
+/* Mesmo véu esfumado do parágrafo, para o caso de a escultura passar por
+   trás dos números. Só os .metric tinham opacidade ligada ao slide ativo, e
+   o véu ficava aceso o tempo todo — um retângulo escuro no canto inferior
+   direito em todas as outras cenas (e por cima do estilhaçamento). Ele agora
+   acende e apaga junto com o slide 3. */
+.route-3 .slide-metrics::before {
+	position: absolute;
+	inset: -2rem -2rem -2rem -4rem;
+	z-index: -1;
+	background: radial-gradient(
+		130% 100% at 100% 50%,
+		rgba(0, 0, 0, 0.68),
+		rgba(0, 0, 0, 0.42) 58%,
+		transparent 100%
+	);
+	content: '';
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.route-3 #slide-3.active .slide-metrics::before {
+	opacity: 1;
+}
+
+.route-3 .slide-metrics .metric {
+	position: relative;
+	width: 100%;
+	opacity: 0;
+	transform: translateY(26px);
+	transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.route-3 .slide-metrics .metric + .metric {
+	margin-top: 1.1rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.route-3 .slide-metrics dd {
+	margin: 0;
+	color: #f5f5f5;
+	font-family: 'Italiana', serif;
+	font-size: clamp(2.1rem, 2.6vw, 3rem);
+	line-height: 1;
+	letter-spacing: 1px;
+	text-shadow: 0 0.15rem 1.4rem rgba(0, 0, 0, 0.85);
+}
+
+.route-3 .slide-metrics dt {
+	margin-top: 0.45rem;
+	color: rgba(245, 245, 245, 0.6);
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 2px;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+/* Entram em cascata, logo depois do parágrafo. */
+.route-3 #slide-3.active .slide-metrics .metric {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.route-3 #slide-3.active .slide-metrics .metric:nth-child(1) {
+	transition-delay: 0.55s;
+}
+
+.route-3 #slide-3.active .slide-metrics .metric:nth-child(2) {
+	transition-delay: 0.68s;
+}
+
+.route-3 #slide-3.active .slide-metrics .metric:nth-child(3) {
+	transition-delay: 0.81s;
+}
+
+@media (max-width: 1100px) {
+	.route-3 #slide-3 .slide-lead {
+		max-width: none;
+	}
+
+	.route-3 #slide-3 .slide-desc {
+		width: min(34ch, 50vw);
+	}
+}
+
+@media (max-width: 760px) {
+	.route-3 #slide-3 .slide-lead {
+		top: 108px;
+		left: 0;
+	}
+
+	.route-3 #slide-3 .slide-title {
+		white-space: normal;
+	}
+
+	.route-3 #slide-3 .slide-desc {
+		width: auto;
+		max-width: 34rem;
+	}
+
+	.route-3 .slide-metrics {
+		right: 0;
+		bottom: 8%;
+		width: min(11rem, 46vw);
+	}
+
+	.route-3 .slide-metrics .metric + .metric {
+		margin-top: 0.8rem;
+		padding-top: 0.8rem;
+	}
+
+	.route-3 .slide-metrics dt {
+		font-size: 9px;
+		letter-spacing: 1.4px;
+	}
+}

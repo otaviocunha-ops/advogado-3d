@@ -1,11 +1,90 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ProfessionalSections from '../components/ProfessionalSections.astro';
+import '../styles/laocoon.css';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Vértice Advocacia — Direito que sustenta decisões">
+	<div class="cursor-inner" aria-hidden="true"></div>
+	<div class="cursor-outer" aria-hidden="true"></div>
+
+	<div class="cinematic-track" data-cinematic-track>
+		<div class="cinematic-pin">
+			<div class="cinematic-stage">
+				<div class="cinematic-container">
+					<div class="main-header">
+						<div class="brand">Vértice</div>
+						<nav class="header-nav" aria-label="Navegação da apresentação">
+							<a href="#beat-1" class="nav-link">Atuação</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-2" class="nav-link">Estratégia</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-3" class="nav-link">Prática</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-4" class="nav-link">Princípios</a>
+						</nav>
+						<div class="header-actions">
+							<a href="#contato" class="contact-btn">Fale conosco <span class="btn-circle" aria-hidden="true"></span></a>
+						</div>
+					</div>
+
+					<section class="slide" id="slide-1" aria-labelledby="title-1">
+						<h1 class="slide-title" id="title-1">Defesa <br />com propósito</h1>
+						<div class="desc-row">
+							<p class="slide-desc col-1">Atuamos para proteger o que importa. Unimos escuta, precisão técnica e uma leitura profunda de cada caso para construir caminhos jurídicos sólidos.</p>
+							<p class="slide-desc col-2">Do primeiro diagnóstico à decisão final, transformamos complexidade em clareza e estratégia em segurança para pessoas, empresas e legados.</p>
+						</div>
+					</section>
+
+					<div class="slide-image-mask" id="slide-2-img" aria-hidden="true">
+						<img src="/laocoon/1.png" alt="" />
+					</div>
+
+					<section class="slide" id="slide-2" aria-labelledby="title-2">
+						<h2 class="slide-title" id="title-2">Direito <br />com clareza</h2>
+						<p class="slide-desc">Cada conflito pede uma perspectiva própria. Investigamos os fatos, antecipamos cenários e traduzimos o direito em decisões conscientes.</p>
+					</section>
+
+					<section class="slide" id="slide-3" aria-labelledby="title-3">
+						<h2 class="slide-title" id="title-3">Estratégia <br />em movimento</h2>
+						<p class="slide-desc">Negociar, prevenir ou litigar: cada escolha tem seu momento. Nossa prática combina presença, agilidade e firmeza para mover o caso na direção certa.</p>
+					</section>
+
+					<section class="slide" id="slide-4" aria-hidden="true"></section>
+				</div>
+				<div class="grid-horizontal-line" aria-hidden="true"></div>
+				<div class="grid-lines" aria-hidden="true">
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line story-progress-container">
+						<div class="grid-dot top"></div>
+						<div class="grid-dot bottom"></div>
+						<div class="story-dashes">
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-1"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-2"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-3"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-4"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="cinematic-beat" id="beat-1" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-2" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-3" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-4" aria-hidden="true"></div>
+	</div>
+
+
+	<canvas id="webgl" aria-label="Escultura interativa da Justiça"></canvas>
+
+	<ProfessionalSections />
+	<section class="closing-stage" data-closing-stage aria-labelledby="closing-title">
+		<h2 class="closing-slogan" id="closing-title">Decisões que permanecem.</h2>
+	</section>
 </Layout>
+
+<script src="../scripts/laocoon.js"></script>

@@ -1,0 +1,505 @@
+/* V4 — Bronze Noir
+   A V1 mantém o campo de ondas e as partículas. A V3 fornece a
+   matéria da estátua e a coreografia de quebra/montagem. Aqui tudo passa pelo
+   mesmo filtro: preto, branco e bronze oxidado. */
+
+.route-4 {
+	--v4-black: #050505;
+	--v4-ink: #0c0c0c;
+	--v4-graphite: #171717;
+	--v4-ash: #989898;
+	--v4-white: #f0efeb;
+	--v4-bronze: #b86e3b;
+	--v4-bronze-light: #e1a06d;
+	--v4-bronze-deep: #6f3823;
+	background: var(--v4-black);
+	color: var(--v4-white);
+}
+
+.route-4 .cinematic-stage {
+	background: transparent;
+	isolation: isolate;
+}
+
+/* Vinheta e grão pertencem à camada de fundo. O canvas 3D vem depois deles;
+   texto e navegação continuam acima de tudo. */
+.route-4 .cinematic-stage::before,
+.route-4 .cinematic-stage::after {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	content: '';
+	pointer-events: none;
+	display: none;
+}
+
+.route-4 .cinematic-stage::before {
+	background:
+		radial-gradient(ellipse at center, transparent 28%, rgba(0, 0, 0, 0.15) 68%, rgba(0, 0, 0, 0.74) 100%),
+		linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.35));
+	mix-blend-mode: multiply;
+}
+
+.route-4 .cinematic-stage::after {
+	background-image:
+		radial-gradient(rgba(255, 255, 255, 0.12) 0.6px, transparent 0.7px),
+		radial-gradient(rgba(0, 0, 0, 0.24) 0.7px, transparent 0.8px);
+	background-position: 0 0, 7px 9px;
+	background-size: 13px 13px, 17px 17px;
+	mix-blend-mode: soft-light;
+	opacity: 0.32;
+}
+
+.route-4 .brand,
+.route-4 .hero-kicker,
+.route-4 .slide-title,
+.route-4 .closing-kicker,
+.route-4 .closing-slogan {
+	color: var(--v4-bronze-light);
+}
+
+.route-4 .brand {
+	letter-spacing: 0.34em;
+	text-shadow: 0 0 22px rgba(184, 110, 59, 0.22);
+}
+
+.route-4 .brand-mark {
+	margin-left: 0.45rem;
+	color: var(--v4-bronze);
+	font-size: 0.72em;
+	letter-spacing: 0.12em;
+}
+
+.route-4 .header-nav {
+	gap: 18px;
+}
+
+.route-4 .nav-link {
+	color: rgba(240, 239, 235, 0.7);
+	font-size: 9px;
+	letter-spacing: 0.24em;
+}
+
+.route-4 .nav-link:hover,
+.route-4 .nav-link:focus-visible {
+	color: var(--v4-bronze-light);
+}
+
+.route-4 .nav-dot {
+	background: var(--v4-bronze-deep);
+	box-shadow: 0 0 8px rgba(184, 110, 59, 0.42);
+}
+
+.route-4 .contact-btn {
+	border: 1px solid rgba(225, 160, 109, 0.65);
+	border-radius: 0;
+	background: linear-gradient(135deg, var(--v4-bronze-light), var(--v4-bronze));
+	box-shadow: 0 0 0 1px rgba(184, 110, 59, 0.13), 0 0.9rem 2.4rem rgba(0, 0, 0, 0.45);
+	color: #100a07;
+	letter-spacing: 0.18em;
+}
+
+.route-4 .contact-btn:hover {
+	background: var(--v4-white);
+	transform: translateY(-2px);
+}
+
+.route-4 .btn-circle {
+	border-color: #100a07;
+}
+
+.route-4 .hero-kicker {
+	margin: 0 0 1.35rem 60px;
+	font-size: 0.64rem;
+	font-weight: 600;
+	letter-spacing: 0.28em;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+.route-4 .slide-title {
+	text-shadow: 0 0 2.4rem rgba(184, 110, 59, 0.22);
+}
+
+.route-4 .slide-desc {
+	color: rgba(240, 239, 235, 0.75);
+}
+
+.route-4 #slide-1 .slide-title {
+	margin-left: 60px;
+	font-size: clamp(4.7rem, 9vw, 9.6rem);
+	letter-spacing: -0.025em;
+	line-height: 0.86;
+}
+
+.route-4 #slide-1 .slide-desc {
+	font-size: 15px;
+	line-height: 1.75;
+}
+
+.route-4 #slide-1 .col-1,
+.route-4 #slide-1 .col-2 {
+	color: rgba(240, 239, 235, 0.68);
+}
+
+.route-4 #slide-1 .col-2::before {
+	display: block;
+	width: 2.2rem;
+	height: 1px;
+	margin-bottom: 0.8rem;
+	background: var(--v4-bronze);
+	content: '';
+}
+
+/* Segunda cena: fotografia monocromática como testemunho, não como ponto de
+   cor. A única cor quente da cena continua sendo a estátua 3D. */
+.route-4 #slide-2-img {
+	aspect-ratio: 3 / 4;
+	max-height: calc(100vh - 210px);
+	border: 1px solid rgba(184, 110, 59, 0.42);
+	box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.48), inset 0 0 3rem rgba(184, 110, 59, 0.08);
+}
+
+.route-4 #slide-2-img::after {
+	position: absolute;
+	inset: 0;
+	border: 1px solid rgba(240, 239, 235, 0.12);
+	content: '';
+	pointer-events: none;
+}
+
+.route-4 #slide-2-img img {
+	filter: grayscale(1) contrast(1.28) brightness(0.72);
+}
+
+.route-4 #slide-2-img.active img {
+	filter: grayscale(1) contrast(1.35) brightness(0.78);
+}
+
+.route-4 #slide-2 {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	padding-right: 60px;
+	text-align: right;
+}
+
+.route-4 #slide-2 .slide-title {
+	margin-left: 0;
+	font-size: clamp(5rem, 8vw, 8.2rem);
+}
+
+.route-4 #slide-2 .slide-desc,
+.route-4 #slide-3 .slide-desc {
+	position: relative;
+	width: min(34ch, 26vw);
+	max-width: none;
+	margin-left: 0;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgba(184, 110, 59, 0.55);
+	color: rgba(240, 239, 235, 0.72);
+	text-shadow: 0 0.15rem 1.4rem rgba(0, 0, 0, 0.9);
+}
+
+.route-4 #slide-2 .slide-desc::before,
+.route-4 #slide-3 .slide-desc::before {
+	position: absolute;
+	inset: -1.2rem -1.7rem -1.6rem -4rem;
+	z-index: -1;
+	background: radial-gradient(130% 100% at 100% 50%, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.38) 58%, transparent 100%);
+	content: '';
+	pointer-events: none;
+}
+
+/* Terceira cena: texto e métricas formam uma lâmina editorial em volta da
+   escultura, aumentando a sensação de cartaz de cinema. */
+.route-4 #slide-3 {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	max-width: none;
+}
+
+.route-4 #slide-3 .slide-lead {
+	position: absolute;
+	top: 130px;
+	left: 60px;
+	max-width: min(52vw, 46rem);
+}
+
+.route-4 #slide-3 .slide-title {
+	white-space: nowrap;
+	font-size: clamp(5rem, 8vw, 8.2rem);
+}
+
+.route-4 #slide-3 .slide-desc {
+	width: min(34ch, 30vw);
+	text-align: left;
+}
+
+.route-4 .slide-metrics {
+	position: absolute;
+	right: 60px;
+	bottom: 12%;
+	display: flex;
+	width: min(15rem, 22vw);
+	align-items: flex-end;
+	flex-direction: column;
+	text-align: right;
+}
+
+.route-4 .slide-metrics .metric {
+	position: relative;
+	width: 100%;
+	opacity: 0;
+	transform: translateY(26px);
+	transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.route-4 .slide-metrics .metric + .metric {
+	margin-top: 1.1rem;
+	padding-top: 1.1rem;
+	border-top: 1px solid rgba(184, 110, 59, 0.38);
+}
+
+.route-4 .slide-metrics dd {
+	margin: 0;
+	color: var(--v4-bronze-light);
+	font-family: 'Italiana', serif;
+	font-size: clamp(2.1rem, 2.6vw, 3rem);
+	line-height: 1;
+	text-shadow: 0 0 1.2rem rgba(184, 110, 59, 0.2);
+}
+
+.route-4 .slide-metrics dt {
+	margin-top: 0.45rem;
+	color: rgba(240, 239, 235, 0.55);
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 2px;
+	line-height: 1.5;
+	text-transform: uppercase;
+}
+
+.route-4 #slide-3.active .slide-metrics .metric {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.route-4 #slide-3.active .slide-metrics .metric:nth-child(1) { transition-delay: 0.55s; }
+.route-4 #slide-3.active .slide-metrics .metric:nth-child(2) { transition-delay: 0.68s; }
+.route-4 #slide-3.active .slide-metrics .metric:nth-child(3) { transition-delay: 0.81s; }
+
+/* A V4 usa o campo monocromático da V1 como atmosfera. A grade atravessava
+   a estátua e criava a impressão de um background sobreposto. */
+.route-4 .grid-horizontal-line,
+.route-4 .grid-lines {
+	display: none;
+}
+
+.route-4 .story-dash {
+	background: rgba(184, 110, 59, 0.2);
+}
+
+.route-4 .story-dash-fill {
+	background: var(--v4-bronze-light);
+	box-shadow: 0 0 10px rgba(184, 110, 59, 0.44);
+}
+
+/* Segunda camada institucional: menos "site", mais placa de exposição. */
+.route-4 .professional-sections {
+	--professional-navy: #080808;
+	--professional-navy-soft: #151515;
+	--professional-ivory: var(--v4-white);
+	--professional-muted: #a1a09d;
+	--professional-gold: var(--v4-bronze-light);
+	--professional-burgundy: var(--v4-bronze-deep);
+	--professional-line: rgba(184, 110, 59, 0.28);
+	background:
+		radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.08), transparent 28rem),
+		linear-gradient(180deg, #080808 0%, #161616 48%, #050505 100%);
+}
+
+.route-4 .professional-sections h2,
+.route-4 .professional-sections h3 {
+	color: var(--v4-bronze-light);
+	text-shadow: 0 0 1.8rem rgba(184, 110, 59, 0.14);
+}
+
+.route-4 .professional-sections .eyebrow,
+.route-4 .professional-sections .card-number,
+.route-4 .professional-sections .step-number,
+.route-4 .professional-sections .card-arrow,
+.route-4 .professional-sections .principle-mark {
+	color: var(--v4-bronze-light);
+}
+
+.route-4 .practice-card:hover {
+	background-color: rgba(255, 255, 255, 0.08);
+}
+
+.route-4 .method {
+	background: #111111;
+}
+
+.route-4 .positioning {
+	background: linear-gradient(130deg, rgba(255, 255, 255, 0.08), transparent 58%);
+}
+
+.route-4 .contact-card {
+	border-color: rgba(225, 160, 109, 0.36);
+	background: linear-gradient(115deg, rgba(65, 65, 65, 0.86), rgba(8, 8, 8, 0.94));
+}
+
+.route-4 .primary-action {
+	border-color: var(--v4-bronze-light);
+	color: var(--v4-bronze-light);
+}
+
+.route-4 .primary-action:hover,
+.route-4 .primary-action:focus-visible {
+	background: var(--v4-bronze-light);
+	color: #100a07;
+}
+
+.route-4 .trust-band,
+.route-4 .professional-footer {
+	background: #030303;
+}
+
+.route-4 .professional-footer {
+	border-top-color: rgba(184, 110, 59, 0.28);
+}
+
+.route-4 .professional-footer .footer-logo,
+.route-4 .professional-footer .footer-nav a:hover,
+.route-4 .professional-footer .footer-nav a:focus-visible,
+.route-4 .professional-footer .footer-legal a:hover,
+.route-4 .professional-footer .footer-legal a:focus-visible {
+	color: var(--v4-bronze-light);
+}
+
+.route-4 .closing-stage {
+	/* O canvas continua atrás do fechamento para a estátua se remontar. */
+	background: transparent;
+}
+
+.route-4 .closing-stage::before {
+	position: absolute;
+	inset: 7% 3%;
+	border: 1px solid rgba(184, 110, 59, 0.24);
+	box-shadow: inset 0 0 80px rgba(255, 255, 255, 0.05);
+	content: '';
+	pointer-events: none;
+}
+
+.route-4 .closing-kicker {
+	position: absolute;
+	top: 16%;
+	left: 50%;
+	margin: 0;
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+	transform: translateX(-50%);
+}
+
+.route-4 .closing-slogan {
+	position: relative;
+	z-index: 1;
+	font-size: clamp(2.5rem, 7vw, 8rem);
+	text-shadow: 0 0 2.6rem rgba(184, 110, 59, 0.24);
+}
+
+@media (max-width: 760px) {
+	.route-4 .brand {
+		letter-spacing: 0.2em;
+	}
+
+	.route-4 .hero-kicker {
+		margin-left: 0;
+		font-size: 0.56rem;
+		letter-spacing: 0.16em;
+	}
+
+	.route-4 #slide-1 .slide-title,
+	.route-4 #slide-2 .slide-title,
+	.route-4 #slide-3 .slide-title {
+		margin-left: 0;
+		font-size: clamp(3.6rem, 15vw, 6.6rem);
+		letter-spacing: -0.02em;
+	}
+
+	.route-4 #slide-1 .col-1,
+	.route-4 #slide-1 .col-2 {
+		width: auto;
+		max-width: 34rem;
+		margin-left: 0;
+	}
+
+	.route-4 #slide-1 .col-2 {
+		margin-top: 1rem;
+	}
+
+	.route-4 #slide-2-img {
+		aspect-ratio: 4 / 5;
+		max-height: 46vh;
+	}
+
+	.route-4 #slide-2 {
+		align-items: stretch;
+		padding-right: 0;
+		text-align: left;
+	}
+
+	.route-4 #slide-2 .slide-desc,
+	.route-4 #slide-3 .slide-desc {
+		width: auto;
+		max-width: 34rem;
+	}
+
+	.route-4 #slide-3 .slide-lead {
+		top: 108px;
+		left: 0;
+	}
+
+	.route-4 #slide-3 .slide-title {
+		white-space: normal;
+	}
+
+	.route-4 .slide-metrics {
+		right: 0;
+		bottom: 8%;
+		width: min(11rem, 46vw);
+	}
+
+	.route-4 .slide-metrics .metric + .metric {
+		margin-top: 0.8rem;
+		padding-top: 0.8rem;
+	}
+
+	.route-4 .slide-metrics dt {
+		font-size: 9px;
+		letter-spacing: 1.4px;
+	}
+
+	.route-4 .closing-stage::before {
+		inset: 4% 5%;
+	}
+
+	.route-4 .closing-kicker {
+		top: 13%;
+		font-size: 0.56rem;
+		letter-spacing: 0.16em;
+		white-space: nowrap;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.route-4 .cinematic-stage::after {
+		display: none;
+	}
+}

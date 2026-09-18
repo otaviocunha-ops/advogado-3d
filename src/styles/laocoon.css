@@ -1,0 +1,799 @@
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Altura do header cinematografico. Um unico token substitui os quatro
+       valores que antes estavam repetidos em hardcode. */
+    --header-h: 70px;
+    /* Altura de cada beat da camada 3D. Quatro beats => trilho de 600svh e
+       500svh de curso de scrub. */
+    --beat-h: 150svh;
+}
+
+html {
+    /* O snap TEM que ficar no html: `overflow` propaga de body para a viewport,
+       mas `scroll-snap-type` NAO propaga — em body ele seria silenciosamente
+       ignorado. `proximity` (nunca `mandatory`): mandatory num container cuja
+       altura muda durante o scroll realimenta um laco de re-snap e prende o
+       usuario no meio do scrub. */
+    scroll-snap-type: y proximity;
+    overscroll-behavior-y: contain;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #07111f;
+    
+    /* Скрываем скроллбар для Firefox, IE и Edge */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body {
+    /* A altura do scroll agora vem do proprio .cinematic-track (quatro beats
+       em fluxo), nao mais de um margin-top fantasma. */
+    display: flow-root;
+    font-family: 'Outfit', sans-serif;
+    color: #f3eadf;
+    overflow-x: hidden; /* Скрываем только горизонтальный скролл */
+}
+
+body.has-custom-cursor {
+    cursor: none;
+}
+
+body.has-custom-cursor :where(a, button, [role='button']) {
+    cursor: none;
+}
+
+/* --- Кастомный двойной курсор: активен только для ponteiro preciso --- */
+.cursor-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border: 2px solid rgba(231, 210, 164, 1); /* Antique gold cursor */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Пропускает клики сквозь себя */
+    z-index: 9999; /* Самый высокий приоритет поверх всего сайта */
+    opacity: 0;
+}
+
+.cursor-outer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid rgba(231, 210, 164, 0.7); /* Antique gold cursor */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Пропускает клики сквозь себя */
+    z-index: 9998;
+    transition: width 0.3s, height 0.3s, background 0.3s;
+    opacity: 0;
+    transition-property: width, height, background, opacity;
+}
+
+body.cursor-ready .cursor-inner,
+body.cursor-ready .cursor-outer {
+    opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cursor-inner,
+    .cursor-outer {
+        display: none;
+    }
+}
+
+/* Полностью скрываем скроллбар для WebKit браузеров (Chrome, Safari, Opera) */
+::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
+/* --- Trilho de scroll da camada 3D --------------------------------------
+   O trilho ocupa altura real no fluxo (quatro beats). O pino sticky tem
+   altura ZERO de proposito: assim ele nao consome espaco do trilho e o
+   palco pode ser posicionado em absoluto sobre ele. Nao troque isso por
+   uma altura real + margem negativa. */
+.cinematic-track {
+    position: relative;
+}
+
+.cinematic-pin {
+    position: sticky;
+    top: 0;
+    height: 0;
+    z-index: 10;
+}
+
+.cinematic-stage {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 100svh;
+}
+
+.cinematic-beat {
+    height: var(--beat-h);
+    scroll-snap-align: start;
+    scroll-margin-top: 0;
+}
+
+#webgl {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    outline: none;
+    touch-action: pan-y;
+}
+
+/* --- Alvos de snap ------------------------------------------------------
+   Somente blocos que cabem no snapport podem ser alvo. NUNCA colocar
+   scroll-snap-align em .practice, .method, .positioning, .contact,
+   .trust-band ou .professional-footer: eles sao mais altos que a viewport e
+   snapa-los tornaria a metade inferior de cada um inalcancavel
+   (falha de WCAG 2.1 SC 1.4.10 e 2.1.1). */
+.professional-sections {
+    scroll-snap-align: start;
+    scroll-margin-top: var(--header-h);
+}
+
+.legal-carousel-method {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: var(--header-h);
+}
+
+/* Espaço transparente após o footer: reabre a primeira camada para o closing frame. */
+.closing-stage {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 0;
+    position: relative;
+    z-index: 20;
+    height: 100svh;
+    display: grid;
+    padding: 0 60px;
+    place-items: center;
+    pointer-events: none;
+    background: transparent;
+}
+
+.closing-slogan {
+    width: 100%;
+    margin: 0;
+    color: #f4e6c8;
+    font-family: 'Italiana', serif;
+    font-size: clamp(2.2rem, 6.2vw, 7.2rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    opacity: 0;
+    text-align: center;
+    transition: opacity 260ms ease;
+    white-space: nowrap;
+}
+
+.cinematic-container {
+    /* Posicionado pelo palco (que e fixado pelo pino sticky), nao mais pela
+       viewport: assim a camada se aposenta junto com o trilho. */
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none; /* Пропускаем клики и драг сквозь текст на Canvas! */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 60px 40px 60px; /* Убираем верхний отступ для хедера */
+    box-sizing: border-box;
+}
+
+/* Прогресс-бар в стиле Stories на последней линии сетки */
+.story-dashes {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Расстояние между черточками */
+}
+
+.story-dash {
+    width: 2px;
+    height: 40px;
+    background: rgba(231, 210, 164, 0.18); /* Gold progress track */
+    border-radius: 2px;
+}
+
+.story-dash-fill {
+    width: 100%;
+    height: 100%;
+    /* scaleY em vez de height: `height` reflui a cada frame, `transform` nao. */
+    transform: scaleY(0);
+    transform-origin: top;
+    background: #e7d2a4;
+    border-radius: 2px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    z-index: 20;
+    pointer-events: auto; /* Разрешаем клики по хедеру */
+    padding: 20px 0; /* Вертикальные паддинги ровно 20px */
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    color: #f3eadf; /* Warm ivory navigation */
+    text-decoration: none;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #e7d2a4;
+}
+
+.nav-link:focus-visible,
+.contact-btn:focus-visible {
+    outline: 2px solid #e7d2a4;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+.nav-dot {
+    width: 3px;
+    height: 3px;
+    background: rgba(231, 210, 164, 0.3);
+    border-radius: 50%;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Расстояние между текстом и кружком */
+    padding: 10px 24px;
+    background: #e7d2a4;
+    color: #07111f;
+    text-decoration: none;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-radius: 20px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn-circle {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border: 1px solid #07111f; /* Navy outline */
+    border-radius: 50%;
+    background: transparent;
+}
+
+.contact-btn:hover {
+    transform: scale(1.05);
+    background: #f2e5c5;
+}
+
+.contact-btn:focus-visible {
+    transform: none;
+}
+
+.slide {
+    position: absolute;
+    bottom: 12%;
+    pointer-events: none; /* Пропускаем клики, когда слайд неактивен */
+}
+
+/* Индивидуальное выравнивание слайдов относительно вертикальных линий сетки */
+#slide-1 {
+    left: 0;
+    width: 100%; /* Полноширинный контейнер для точного позиционирования по vw */
+}
+
+#slide-1 .slide-title {
+    margin-left: 60px; /* Выравнивание заголовка по первой колонке */
+}
+
+#slide-1 .desc-row {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+#slide-1 .col-1 {
+    margin-left: 60px; /* 20px справа от Первой линии (40px) */
+    width: calc(25vw - 60px); /* Ровно до Второй линии с отступом 20px */
+    max-width: calc(25vw - 60px);
+}
+
+#slide-1 .col-2 {
+    position: absolute;
+    left: calc(25vw + 40px); /* Ровно 20px справа от Второй линии (которая на 25vw + 20px) */
+    width: calc(25vw - 60px); /* Ровно до Третьей линии с отступом 20px */
+    max-width: calc(25vw - 60px);
+}
+
+#slide-2 {
+    left: 0;
+    width: 100%;
+}
+
+#slide-2-img {
+    position: absolute;
+    top: calc(var(--header-h) + 20px);
+    left: 60px; /* 20px справа от Первой линии (которая на 40px) */
+    width: calc(25vw - 60px); /* Ровно до Второй линии с отступом 20px */
+    aspect-ratio: 1 / 1; /* Квадратный формат */
+    overflow: hidden;
+    z-index: 2; /* Под текстом, но над фоном */
+    pointer-events: none;
+    clip-path: inset(0 0 100% 0); /* Маска полностью скрывает картинку снизу */
+    transition: clip-path 1.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    opacity: 0;
+}
+
+#slide-2-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.15); /* Более мягкий параллакс-масштаб */
+    transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#slide-2-img.active {
+    clip-path: inset(0 0 0 0); /* Идеально плавное раскрытие сверху вниз */
+    opacity: 1;
+}
+
+#slide-2-img.active img {
+    transform: scale(1);
+}
+
+#slide-2 .slide-title {
+    margin-left: calc(25vw + 40px); /* 20px справа от Второй линии (которая на 25vw + 20px) */
+}
+
+#slide-2 .slide-desc {
+    margin-left: calc(50vw + 20px); /* 20px справа от Третьей линии (которая на 50vw) */
+    width: calc(25vw - 60px); /* Ровно до Четвертой линии (которая на 75vw - 20px) с отступом 20px */
+    max-width: calc(25vw - 60px);
+}
+
+#slide-3 {
+    left: calc(50vw + 20px); /* 20px справа от Третьей линии (которая на 50vw) */
+    width: calc(25vw - 60px); /* Ровно до Четвертой линии (которая на 75vw - 20px) с отступом 20px */
+    max-width: calc(25vw - 60px);
+}
+
+#slide-3 .slide-title {
+    white-space: nowrap;
+}
+
+#slide-4 {
+    left: 0;
+    bottom: 0;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 0 60px;
+    place-items: center;
+}
+
+.slide-title {
+    font-family: 'Italiana', serif;
+    font-size: 116px; /* Увеличено в 2 раза (58px * 2) */
+    line-height: 1.0; /* Плотный интерлиньяж для аккуратного наложения */
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #f4e6c8;
+}
+
+.slide-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: #c7d0dc;
+    letter-spacing: 0.5px;
+    
+    /* Анимация всплытия описания */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    transition-delay: 0.4s; /* Ждем, пока заголовок эффектно начнет появляться */
+}
+
+.slide.active .slide-desc {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Побуквенная анимация заголовков (снизу вверх).
+   Sem `filter: blur()`: ~20 inline-blocks desfocando ao mesmo tempo geram um
+   pico de GPU exatamente no frame em que um beat entra. */
+.slide-title .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide.active .slide-title .char {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide.active {
+    pointer-events: auto; /* Разрешаем выделять текст, когда он активен */
+}
+
+/* Горизонтальная линия, отделяющая хедер от сетки */
+.grid-horizontal-line {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    width: 100%; /* До краев экрана */
+    height: 1px;
+    background: rgba(231, 210, 164, 0.2);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Сетка из 5 полупрозрачных линий поверх сцены */
+.grid-lines {
+    position: absolute;
+    top: 0; /* Линии 1, 2, 4, 5 идут через весь экран, заходя на хедер */
+    left: 40px;
+    right: 40px;
+    width: calc(100% - 80px);
+    height: 100svh;
+    display: flex;
+    justify-content: space-between;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.grid-line {
+    position: relative; /* Чтобы кружки позиционировались относительно линии */
+    width: 1px;
+    height: 100%;
+    background: rgba(231, 210, 164, 0.16); /* Antique gold grid */
+}
+
+/* Третья (центральная) линия обрезается, чтобы не перечеркивать навигацию */
+.grid-line:nth-child(3) {
+    margin-top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+}
+
+/* Декоративные полупрозрачные кружки поверх линий */
+.grid-dot {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(231, 210, 164, 0.55); /* Antique gold marker */
+    box-shadow: 0 0 4px rgba(231, 210, 164, 0.24); /* Soft gold glow */
+}
+
+body.webgl-unavailable #webgl {
+    display: none;
+}
+
+/* #webgl continua `fixed` porque tambem serve o closing frame, que fica
+   DEPOIS do bloco institucional (fora do trilho). Fora dessas duas cenas ele
+   e escondido — `visibility` e nao `display`, para nao perder o contexto WebGL
+   nem disparar um resize. */
+body.cinematic-idle #webgl {
+    visibility: hidden;
+}
+
+@media (max-width: 760px) {
+    :root {
+        --header-h: 64px;
+    }
+
+    .cinematic-container {
+        padding: 0 20px 24px;
+    }
+
+    .main-header {
+        align-items: flex-start;
+        padding: 16px 0;
+        gap: 14px;
+    }
+
+    .brand {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .header-nav {
+        flex: 1;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .nav-dot {
+        width: 2px;
+        height: 2px;
+    }
+
+    .header-actions {
+        display: none;
+    }
+
+    .slide,
+    #slide-1,
+    #slide-2,
+    #slide-3,
+    #slide-4 {
+        left: 20px;
+        right: 20px;
+        width: auto;
+        max-width: none;
+    }
+
+    .slide-title,
+    #slide-1 .slide-title,
+    #slide-2 .slide-title {
+        margin-left: 0;
+        font-size: clamp(58px, 16vw, 94px);
+        letter-spacing: 0;
+    }
+
+    #slide-1 .desc-row {
+        display: block;
+    }
+
+    #slide-1 .col-1,
+    #slide-1 .col-2,
+    #slide-2 .slide-desc {
+        position: static;
+        width: auto;
+        max-width: 34rem;
+        margin-left: 0;
+    }
+
+    #slide-1 .col-2 {
+        margin-top: 16px;
+    }
+
+    #slide-3 {
+        width: auto;
+    }
+
+    #slide-3 .slide-title {
+        white-space: normal;
+    }
+
+    #slide-4 {
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        padding: 0 20px;
+    }
+
+    .closing-stage {
+        padding: 0 20px;
+    }
+
+    .closing-slogan {
+        font-size: clamp(1.6rem, 7vw, 4.2rem);
+    }
+
+    .slide-desc {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #slide-2-img {
+        left: 20px;
+        width: calc(100vw - 40px);
+        max-width: none;
+    }
+
+    .grid-lines {
+        left: 20px;
+        right: 20px;
+        width: calc(100% - 40px);
+    }
+
+    .story-dashes {
+        right: 0;
+        left: auto;
+        transform: translate(50%, -50%);
+    }
+}
+
+@media (max-width: 460px) {
+    .header-nav {
+        gap: 7px;
+    }
+
+    .nav-dot {
+        display: none;
+    }
+
+    .slide {
+        bottom: 10%;
+    }
+
+    .slide-title,
+    #slide-1 .slide-title,
+    #slide-2 .slide-title {
+        font-size: clamp(52px, 15vw, 74px);
+    }
+
+    .slide-desc {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Forcar scroll-behavior: auto NAO desliga o snap — sao mecanismos
+       independentes. Precisa ser desligado explicitamente. */
+    html {
+        scroll-snap-type: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .cursor-outer {
+        transition: none;
+    }
+}
+
+/* Footer da home: mantido global para permanecer consistente mesmo quando o
+ * componente Astro for atualizado em desenvolvimento via HMR. */
+.professional-footer {
+    color: #f3eadf;
+    background: #040201;
+    border-top: 1px solid rgba(231, 210, 164, 0.2);
+}
+
+.professional-footer .footer-shell {
+    display: grid;
+    width: min(1180px, calc(100% - 8rem));
+    margin: 0 auto;
+    padding: 3.5rem 0 2.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 4rem;
+}
+
+.professional-footer .footer-logo {
+    color: #f3eadf;
+    font-family: 'Italiana', Georgia, serif;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.professional-footer .footer-brand p {
+    margin: 0.5rem 0 0;
+    color: #b8b5b1;
+    font-size: 0.82rem;
+    font-weight: 300;
+}
+
+.professional-footer .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 2rem;
+    align-content: start;
+}
+
+.professional-footer .footer-nav a,
+.professional-footer .footer-legal a,
+.professional-footer .footer-legal span {
+    color: #b8b5b1;
+    font-size: 0.72rem;
+    font-weight: 300;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.professional-footer .footer-nav a:hover,
+.professional-footer .footer-nav a:focus-visible,
+.professional-footer .footer-legal a:hover,
+.professional-footer .footer-legal a:focus-visible {
+    color: #e7d2a4;
+}
+
+.professional-footer .footer-legal {
+    display: flex;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(231, 210, 164, 0.2);
+    grid-column: 1 / -1;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.professional-footer .footer-legal span {
+    margin-left: auto;
+    color: rgba(243, 234, 223, 0.45);
+}
+
+@media (max-width: 900px) {
+    .professional-footer .footer-shell {
+        width: min(100% - 3rem, 680px);
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .professional-footer .footer-shell {
+        width: calc(100% - 2.25rem);
+    }
+
+    .professional-footer .footer-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .professional-footer .footer-legal {
+        gap: 0.7rem 1rem;
+    }
+
+    .professional-footer .footer-legal span {
+        margin-left: 0;
+        flex-basis: 100%;
+    }
+}

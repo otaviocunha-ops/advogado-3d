@@ -1,0 +1,55 @@
+/* V6: mesma direção editorial da V5, com a Justiça tratada como mineral vivo. */
+.route-6 { --v6-crystal: #8fd5e8; background: #061016; }
+.route-6 .cinematic-stage,
+.route-6 .cinematic-container,
+.route-6 .closing-stage { background: transparent; }
+.route-6 .brand-mark,
+.route-6 .v5-kicker,
+.route-6 .slide-metrics dd { color: var(--v6-crystal); }
+.route-6 .route-3-beams-background { filter: hue-rotate(155deg) saturate(.82); }
+.route-6 .slide-title,
+.route-6 .closing-slogan { color: #e6f7fa; }
+.route-6 .professional-sections { --professional-gold: #6eaebe; }
+.route-6.route-3-warm {
+    --v5-bronze: var(--v6-crystal);
+    background-color: #061016;
+}
+.route-6.route-3-warm .route-3-beams-background {
+    filter: hue-rotate(155deg) saturate(.82) brightness(1.04);
+}
+.route-6.route-3-warm .professional-sections,
+.route-6.route-3-warm .team-section {
+    background-color: #081821;
+    color: #e6f7fa;
+}
+.route-6.route-3-warm .professional-sections {
+    --professional-ivory: #e6f7fa;
+    --professional-muted: #b9dbe4;
+    --professional-gold: #6fdcf5;
+    --professional-line: rgba(111, 220, 245, .28);
+}
+.route-6.route-3-warm .brand,
+.route-6.route-3-warm .nav-link,
+.route-6.route-3-warm .slide-title,
+.route-6.route-3-warm .closing-slogan { color: #bdefff; }
+.route-6.route-3-warm .slide-desc { color: #c9edf5; }
+.route-6.route-3-warm .team-kicker,
+.route-6.route-3-warm .team-card-meta p,
+.route-6.route-3-warm .team-card-focus { color: rgba(230, 247, 250, .66); }
+.route-6.route-3-warm .team-kicker span,
+.route-6.route-3-warm .team-card-index { color: #6fdcf5; }
+.route-6.route-3-warm .team-card-image::after,
+.route-6.route-3-warm .team-card-meta { border-color: rgba(111, 220, 245, .34); }
+.route-6.route-3-warm #slide-2-img img { filter: grayscale(0) saturate(1.15) contrast(1.08); }
+.route-6.route-3-warm #slide-2-img {
+    box-shadow: 0 0 0 1px rgba(111, 220, 245, .5), 0 0 72px rgba(49, 167, 214, .24);
+}
+.route-6.route-3-warm .contact-btn {
+    --shimmer-background: #09202b;
+    --shimmer-color: #bdefff;
+    color: #bdefff;
+    border-color: rgba(111, 220, 245, .55);
+}
+.route-6.route-3-warm .cursor-inner,
+.route-6.route-3-warm .cursor-outer { border-color: #8deaff; }
+.route-6 .team-section { background: #091419; }

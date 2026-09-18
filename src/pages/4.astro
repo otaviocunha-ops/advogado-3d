@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProfessionalSections from '../components/ProfessionalSections.astro';
+import '../styles/laocoon.css';
+import '../styles/route-4.css';
+---
+
+<Layout
+	title="Vértice Advocacia — Direito que sustenta decisões"
+	description="Uma experiência jurídica em preto, branco e bronze oxidado."
+	bodyClass="route-4"
+	themeColor="#050505"
+>
+	<div class="cursor-inner" aria-hidden="true"></div>
+	<div class="cursor-outer" aria-hidden="true"></div>
+
+	<div class="cinematic-track" data-cinematic-track>
+		<div class="cinematic-pin">
+			<div class="cinematic-stage">
+				<div class="cinematic-container">
+					<div class="main-header">
+						<div class="brand">Vértice <span class="brand-mark">/ V4</span></div>
+						<nav class="header-nav" aria-label="Navegação da apresentação">
+							<a href="#beat-1" class="nav-link">Atuação</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-2" class="nav-link">Estratégia</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-3" class="nav-link">Prática</a>
+							<span class="nav-dot" aria-hidden="true"></span>
+							<a href="#beat-4" class="nav-link">Princípios</a>
+						</nav>
+						<div class="header-actions">
+							<a href="#contato" class="contact-btn">Fale conosco <span class="btn-circle" aria-hidden="true"></span></a>
+						</div>
+					</div>
+
+					<section class="slide" id="slide-1" aria-labelledby="title-1">
+						<p class="hero-kicker">V4 / matéria, método, permanência</p>
+						<h1 class="slide-title" id="title-1">Decisões <br />em estado de vigília</h1>
+						<div class="desc-row">
+							<p class="slide-desc col-1">O direito não é ruído de fundo. É matéria de decisão: densa, precisa e capaz de sustentar o que precisa permanecer.</p>
+							<p class="slide-desc col-2">Investigamos o caso até a sua estrutura, lemos os riscos antes que ganhem forma e transformamos complexidade em direção.</p>
+						</div>
+					</section>
+
+					<div class="slide-image-mask" id="slide-2-img" aria-hidden="true">
+						<img src="/laocoon/1.png" alt="Escultura de bronze em um espaço de arte" />
+					</div>
+
+					<section class="slide" id="slide-2" aria-labelledby="title-2">
+						<h2 class="slide-title" id="title-2">Direito <br />com clareza</h2>
+						<p class="slide-desc">Cada conflito pede uma perspectiva própria. Investigamos os fatos, antecipamos cenários e traduzimos o direito em decisões conscientes.</p>
+					</section>
+
+					<section class="slide" id="slide-3" aria-labelledby="title-3">
+						<div class="slide-lead">
+							<p class="slide-title" id="title-3">Estratégia <br />em movimento</p>
+							<p class="slide-desc">Negociar, prevenir ou litigar: cada escolha tem seu momento. Nossa prática combina presença, agilidade e firmeza para mover o caso na direção certa.</p>
+						</div>
+
+						<dl class="slide-metrics" aria-label="A prática em números">
+							<div class="metric">
+								<dd>18</dd>
+								<dt>anos de atuação</dt>
+							</div>
+							<div class="metric">
+								<dd>320</dd>
+								<dt>casos conduzidos</dt>
+							</div>
+							<div class="metric">
+								<dd>06</dd>
+								<dt>áreas de prática</dt>
+							</div>
+						</dl>
+					</section>
+
+					<section class="slide" id="slide-4" aria-hidden="true"></section>
+				</div>
+				<div class="grid-horizontal-line" aria-hidden="true"></div>
+				<div class="grid-lines" aria-hidden="true">
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line"><div class="grid-dot top"></div><div class="grid-dot bottom"></div></div>
+					<div class="grid-line story-progress-container">
+						<div class="grid-dot top"></div>
+						<div class="grid-dot bottom"></div>
+						<div class="story-dashes">
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-1"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-2"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-3"></div></div>
+							<div class="story-dash"><div class="story-dash-fill" id="dash-fill-4"></div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="cinematic-beat" id="beat-1" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-2" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-3" aria-hidden="true"></div>
+		<div class="cinematic-beat" id="beat-4" aria-hidden="true"></div>
+	</div>
+
+	<canvas id="webgl" aria-label="Escultura interativa da Justiça"></canvas>
+
+	<ProfessionalSections />
+	<section class="closing-stage" data-closing-stage aria-labelledby="closing-title">
+		<p class="closing-kicker">V4 / o que permanece</p>
+		<h2 class="closing-slogan" id="closing-title">Decisões que permanecem.</h2>
+	</section>
+</Layout>
+
+<script src="../scripts/laocoon.js"></script>

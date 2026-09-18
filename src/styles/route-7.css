@@ -1,0 +1,89 @@
+/* V7: vidro líquido — uma superfície quase invisível, definida por bordas, luz e transmissão. */
+.route-7 {
+	--v7-glass: #9aeaff;
+	--v7-ice: #d9f8ff;
+	--v7-deep: #061521;
+	background: var(--v7-deep);
+}
+
+.route-7 .cinematic-stage,
+.route-7 .cinematic-container,
+.route-7 .closing-stage { background: transparent; }
+
+.route-7 .brand-mark,
+.route-7 .v5-kicker,
+.route-7 .slide-metrics dd { color: var(--v7-glass); }
+
+.route-7 .route-3-beams-background {
+	filter: hue-rotate(162deg) saturate(.9) brightness(1.02);
+}
+
+.route-7 .slide-title,
+.route-7 .closing-slogan { color: var(--v7-ice); }
+
+.route-7 .professional-sections {
+	--professional-gold: #75dff9;
+	--professional-ivory: #e5f9ff;
+	--professional-muted: #b7dce6;
+	--professional-line: rgba(117, 223, 249, .26);
+}
+
+.route-7 .team-section { background: #081a24; }
+
+/* O hover ainda revela a fotografia em cor, mas a transformação da cena é
+   refratada em azul — não há estado quente nesta variação. */
+.route-7.route-3-warm {
+	--v5-bronze: var(--v7-glass);
+	background-color: var(--v7-deep);
+}
+
+.route-7.route-3-warm .route-3-beams-background {
+	filter: hue-rotate(162deg) saturate(.95) brightness(1.08);
+}
+
+.route-7.route-3-warm .professional-sections,
+.route-7.route-3-warm .team-section {
+	background-color: #071923;
+	color: var(--v7-ice);
+}
+
+.route-7.route-3-warm .professional-sections {
+	--professional-ivory: #e5f9ff;
+	--professional-muted: #b7dce6;
+	--professional-gold: #75dff9;
+	--professional-line: rgba(117, 223, 249, .3);
+}
+
+.route-7.route-3-warm .brand,
+.route-7.route-3-warm .nav-link,
+.route-7.route-3-warm .slide-title,
+.route-7.route-3-warm .closing-slogan { color: var(--v7-ice); }
+
+.route-7.route-3-warm .slide-desc { color: #c5eaf3; }
+.route-7.route-3-warm .team-kicker,
+.route-7.route-3-warm .team-card-meta p,
+.route-7.route-3-warm .team-card-focus { color: rgba(229, 249, 255, .68); }
+.route-7.route-3-warm .team-kicker span,
+.route-7.route-3-warm .team-card-index { color: var(--v7-glass); }
+.route-7.route-3-warm .team-card-image::after,
+.route-7.route-3-warm .team-card-meta { border-color: rgba(117, 223, 249, .36); }
+
+.route-7.route-3-warm #slide-2-img img,
+.route-7 #slide-2-img.active:hover img,
+.route-7 #slide-2-img.active:focus-visible img {
+	filter: grayscale(0) saturate(1.15) contrast(1.08);
+}
+
+.route-7.route-3-warm #slide-2-img {
+	box-shadow: 0 0 0 1px rgba(117, 223, 249, .62), 0 0 78px rgba(51, 189, 229, .3);
+}
+
+.route-7.route-3-warm .contact-btn {
+	--shimmer-background: #092431;
+	--shimmer-color: var(--v7-ice);
+	color: var(--v7-ice);
+	border-color: rgba(117, 223, 249, .58);
+}
+
+.route-7.route-3-warm .cursor-inner,
+.route-7.route-3-warm .cursor-outer { border-color: #9aeaff; }
